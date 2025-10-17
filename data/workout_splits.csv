@@ -1,0 +1,11 @@
+workout_split,split_type,days_per_week,rest_days,difficulty,focus,description
+Upper Lower,Upper/Lower,4,3,Beginner,Balanced strength,Train upper body and lower body on separate days twice per week
+Push Pull Legs,PPL,6,1,Intermediate,Hypertrophy volume,Push muscles pull muscles and legs trained separately twice weekly
+Arnold Split,Body Part,6,1,Advanced,Detailed focus,Chest Back Shoulders Arms Legs Abs each trained once with high volume
+Bro Split,Body Part,5,2,Intermediate,Single muscle focus,One major muscle group per day allows maximum volume per body part
+Full Body,Full Body,3,4,Beginner,Total body strength,Train all major muscle groups each workout three times per week
+Upper Lower 2,Upper/Lower,6,1,Advanced,Strength and size,Upper and lower body each trained three times per week
+PHUL,Upper/Lower,4,3,Intermediate,Power and hypertrophy,Two power days and two hypertrophy days per week
+PHAT,Mixed,5,2,Advanced,Power and size,Power days and hypertrophy days combined for maximum results
+Full Body 2,Full Body,4,3,Intermediate,Frequency focus,Train full body four times weekly with different exercise selection
+5 Day Split,Body Part,5,2,Intermediate,Volume focus,Chest Back Shoulders Legs Arms each trained once per week

@@ -1,0 +1,242 @@
+food_name,category,serving_size,calories,protein_g,carbs_g,fat_g,fiber_g,description
+Koshari,Main Dish,300g,420,14,68,12,8,Rice lentils pasta chickpeas with tomato sauce and fried onions
+Ful Medames,Breakfast,250g,187,12,28,4,10,Slow-cooked fava beans with olive oil lemon cumin
+Taameya (Falafel),Appetizer,100g,333,13,32,18,6,Deep-fried fava bean patties with herbs and spices
+Molokhia with Rice,Main Dish,350g,285,18,35,8,5,Jute leaf stew served with rice and chicken or rabbit
+Mahshi (Stuffed Vegetables),Main Dish,300g,312,10,42,12,6,Vegetables stuffed with rice herbs and sometimes meat
+Hawawshi,Main Dish,200g,465,24,38,22,3,Spiced minced meat stuffed in baladi bread and baked
+Kebda Eskandarani,Main Dish,150g,215,26,8,9,2,Fried liver with garlic peppers and spices Alexandria style
+Shawarma,Main Dish,250g,385,28,32,16,4,Sliced marinated meat with tahini and vegetables in pita
+Kofta,Main Dish,150g,312,22,6,23,1,Grilled spiced ground meat skewers
+Roz Bel Laban (Rice Pudding),Dessert,200g,245,6,38,8,0,Creamy rice pudding with milk sugar and vanilla
+Om Ali,Dessert,250g,475,10,52,25,2,Bread pudding with milk nuts raisins and coconut
+Basbousa,Dessert,100g,385,5,58,15,1,Semolina cake soaked in sugar syrup with coconut
+Konafa,Dessert,150g,520,8,62,28,2,Shredded phyllo pastry with sweet cheese or cream and syrup
+Baba Ghanoush,Appetizer,100g,112,3,12,7,5,Roasted eggplant dip with tahini garlic and lemon
+Tahini Salad,Side Dish,80g,168,5,8,14,3,Tahini paste mixed with lemon garlic and parsley
+Baladi Bread,Bread,100g,265,8,55,1,3,Traditional Egyptian whole wheat flatbread
+Fiteer Meshaltet,Pastry,150g,445,8,48,25,2,Flaky layered Egyptian pastry sweet or savory
+Eggah,Main Dish,200g,245,16,8,17,2,Egyptian thick omelet with vegetables and herbs
+Bamya (Okra Stew),Main Dish,300g,185,12,22,6,5,Okra cooked with tomatoes garlic and sometimes meat
+Shakshouka,Breakfast,250g,215,12,18,12,4,Eggs poached in spicy tomato pepper sauce
+Hummus,Appetizer,100g,166,8,14,10,6,Chickpea dip with tahini lemon and garlic
+Torshi (Pickles),Side Dish,50g,15,1,3,0,1,Mixed pickled vegetables in brine
+Egyptian Salad,Side Dish,150g,95,2,12,5,3,Tomatoes cucumbers onions with lemon and olive oil
+Feteer with Cheese,Pastry,200g,520,15,52,28,2,Layered pastry filled with white cheese
+Mulukhiyah Soup,Soup,300g,125,8,15,4,4,Green soup made from jute leaves with garlic and coriander
+Lentil Soup,Soup,250g,180,12,28,3,8,Red lentil soup with cumin garlic and lemon
+Fattah,Main Dish,350g,485,28,48,20,5,Layers of rice bread meat in garlic vinegar sauce
+Roz Moammar (Baked Rice),Side Dish,200g,285,6,42,10,1,Baked rice with butter or ghee until crispy top
+Sayadieh,Main Dish,350g,445,32,48,14,3,Spiced fish with caramelized onion rice
+Samak Mashwi (Grilled Fish),Main Dish,200g,285,38,2,14,0,Grilled fish marinated with cumin garlic and lemon
+Alexandria Liver Sandwich,Main Dish,250g,385,28,32,16,3,Spicy liver with peppers in baladi bread Alexandria style
+Dukkah with Bread and Oil,Appetizer,30g,145,4,8,12,3,Nut and spice mix dipped with bread in olive oil
+Gebna Beyda (White Cheese),Dairy,100g,265,18,3,21,0,Fresh white Egyptian cheese often served for breakfast
+Labneh,Dairy,100g,185,8,6,14,0,Strained yogurt cheese with olive oil
+Kushari Bowl,Main Dish,400g,520,18,82,14,10,Large serving of koshari traditional street food
+Ringa (Herring),Appetizer,100g,215,20,0,15,0,Salted herring fish served with onions and lemon
+Macarona Bechamel,Main Dish,300g,445,20,42,22,3,Baked pasta with ground meat and bechamel sauce
+Goulash,Main Dish,200g,385,18,38,18,2,Pastry roll filled with ground meat or cheese
+Kaware,Main Dish,200g,285,22,8,18,1,Slow-cooked cow or lamb trotters in broth
+Mumbar,Main Dish,150g,345,14,28,20,3,Stuffed intestines with rice herbs and spices
+Sayadeya,Main Dish,350g,465,35,45,16,3,Fish with yellow spiced rice and caramelized onions
+Tarb,Main Dish,200g,415,24,12,30,2,Spiced meat wrapped in lamb fat and grilled
+Halawa,Dessert,50g,285,6,28,18,2,Tahini-based sweet confection
+Aish Baladi,Bread,80g,185,6,38,1,2,Whole wheat pita bread staple Egyptian bread
+Basterma,Appetizer,50g,145,12,2,11,0,Highly seasoned air-dried cured beef
+Molokhia Leaves (dried),Ingredient,10g,32,3,5,1,2,Dried jute leaves used for traditional soup
+Egyptian Feta Cheese,Dairy,100g,245,14,4,20,0,Brined white cheese similar to Greek feta
+Zabadi (Yogurt),Dairy,200g,125,8,12,4,0,Plain Egyptian yogurt often served with meals
+Salata Baladi,Side Dish,150g,85,2,10,5,3,Traditional Egyptian vegetable salad
+Khobz Fino,Bread,60g,165,5,32,2,1,Egyptian white bread rolls
+Stuffed Grape Leaves (Warak Enab),Appetizer,200g,265,8,45,7,5,Grape leaves stuffed with rice herbs and sometimes minced meat
+Bechamel Spinach,Main Dish,250g,320,12,28,18,4,Spinach baked in creamy bechamel sauce
+Feteer with Honey,Pastry,150g,420,7,52,20,2,Layered pastry drizzled with honey and sugar
+Chicken Pane,Main Dish,200g,385,32,25,16,1,Breaded and fried chicken breast fillet
+Sogo (Egyptian Sausage),Main Dish,150g,365,22,3,30,0,Spicy fried sausage made from minced beef
+Roz Bel Kholkhas (Rice with Spinach),Side Dish,200g,265,8,42,6,3,Traditional rice cooked with spinach and garlic
+Lamb Tagine with Okra,Main Dish,300g,445,30,18,26,5,Lamb stew with okra tomatoes and spices
+Chicken Tagine with Potatoes,Main Dish,300g,395,32,25,18,3,Slow-cooked chicken with potatoes and tomato sauce
+Stuffed Pigeon (Hamam Mahshi),Main Dish,250g,520,35,28,25,2,Roasted pigeon stuffed with rice or freekeh
+Freekeh with Chicken,Main Dish,300g,385,28,45,8,6,Roasted green wheat cooked with shredded chicken
+Fesikh Salad,Appetizer,100g,210,22,0,14,0,Salad made from salted fish lemon and onions
+Molasses with Tahini,Snack,50g,215,4,24,12,1,Popular sweet dip of black molasses and tahini
+Sweet Potatoes (Roasted),Snack,200g,180,3,40,0,6,Common Egyptian street food baked sweet potato
+Halabesa (Chickpea Soup),Soup,300g,190,10,25,4,7,Spiced chickpea soup often sold on the street
+Liver and Rice,Main Dish,300g,395,28,35,14,3,Pan-fried liver served over white rice
+Fried Calamari,Main Dish,200g,355,28,18,20,0,Deep-fried squid rings served with lemon and tahini
+Kofta Sandwich,Main Dish,250g,425,25,35,18,2,Spiced meatball sandwich in baladi bread
+Torshi (Mixed Pickles),Side Dish,100g,25,1,5,0,2,Assorted pickled vegetables in vinegar brine
+Eggplant Mesaqa'a,Main Dish,250g,325,10,25,22,5,Baked eggplant layered with minced meat and tomato
+Batata Bechamel,Main Dish,250g,345,10,32,18,3,Potato slices baked with creamy bechamel sauce
+Kaware Soup,Soup,300g,265,18,5,18,1,Gelatin-rich broth made from cow trotters
+Chicken Liver Sandwich,Main Dish,200g,310,24,20,14,2,Fried chicken liver with peppers in baladi bread
+Sayadeya Fish,Main Dish,350g,435,34,48,10,2,Spiced fish served with caramelized onion rice
+Rice with Vermicelli,Side Dish,200g,285,5,55,4,1,White rice cooked with golden vermicelli noodles
+Beef Tagine with Vegetables,Main Dish,300g,415,32,20,22,4,Slow-cooked beef stew with mixed vegetables
+Macarona Bil Salsa,Main Dish,250g,315,12,48,8,3,Short pasta with tomato garlic sauce
+Chicken Shawarma Sandwich,Main Dish,200g,395,28,32,14,2,Chicken shawarma wrapped in pita with tahini
+Kofta with Tahini,Main Dish,200g,335,22,10,20,1,Grilled kofta topped with creamy tahini sauce
+Hawawshi with Cheese,Main Dish,200g,475,25,32,25,2,Stuffed meat sandwich baked with added cheese
+Liver Alexandrian Plate,Main Dish,200g,295,26,8,12,2,Pan-fried liver with chili and garlic Alexandria style
+Chicken Molokhia,Main Dish,350g,320,28,25,12,3,Traditional molokhia served with chicken pieces
+Grilled Chicken Half,Main Dish,400g,520,48,2,28,0,Charcoal-grilled half chicken served with rice or bread
+Stuffed Zucchini,Main Dish,250g,285,12,35,10,4,Zucchini stuffed with rice herbs and tomato sauce
+Vegetable Tagine,Main Dish,300g,245,10,35,8,6,Slow-cooked mixed vegetables in tomato sauce
+Rice with Lentils,Side Dish,200g,260,9,45,5,4,Simple Egyptian lentil and rice dish
+Baked Fish with Vegetables,Main Dish,300g,375,35,22,15,3,Whole fish baked with onions peppers and lemon
+Chicken Macarona,Main Dish,300g,395,28,42,10,3,Macaroni baked with shredded chicken and tomato sauce
+Beef Liver with Onion,Main Dish,200g,295,26,10,14,1,Pan-fried beef liver with onions and spices
+Fried Tilapia,Main Dish,250g,410,35,10,25,1,Deep-fried Nile tilapia served with bread and salad
+Rice with Chickpeas,Side Dish,200g,265,8,48,4,5,Rice cooked with boiled chickpeas and cumin
+Boiled Eggs,Breakfast,100g,155,13,1,11,0,Hard-boiled eggs often eaten with bread
+Cheese Omelet,Breakfast,200g,285,18,4,22,0,Egg omelet mixed with cheese and herbs
+Fool Sandwich,Breakfast,200g,275,12,35,8,5,Baladi bread filled with mashed fava beans and salad
+Tahini Dip,Appetizer,50g,210,5,6,18,2,Thick sesame seed paste dip with lemon and garlic
+Meat Sambousek,Appetizer,100g,275,10,28,14,2,Fried pastry stuffed with minced meat
+Cheese Sambousek,Appetizer,100g,255,8,30,12,1,Fried pastry stuffed with cheese
+Rice with Milk and Nuts,Dessert,200g,310,8,38,12,1,Sweet rice pudding topped with nuts
+Chocolate Basbousa,Dessert,100g,395,6,52,18,1,Modern version of basbousa flavored with cocoa
+Lentil with Rice and Onions,Main Dish,300g,325,14,55,6,6,Similar to koshari base without pasta
+Corn on the Cob (Dorra Mashwi),Snack,150g,165,4,36,2,4,Grilled corn on the cob sold by street vendors
+Dates (Tamr),Snack,50g,140,1,36,0,3,Natural sweet fruit eaten as quick energy snack
+Sesame Bar (Simsimiyya),Snack,50g,230,4,26,12,2,Sweet crunchy bar made from sesame and honey
+Peanut Bar (Sudani),Snack,50g,245,6,22,14,2,Caramelized peanut candy bar popular street sweet
+Chipsy (Potato Chips),Snack,40g,210,3,20,14,2,Popular packaged potato chips snack
+Roasted Chickpeas (Homs),Snack,50g,185,9,28,4,5,Crunchy roasted chickpeas often sold in paper cones
+Watermelon Seeds,Snack,40g,230,9,8,18,2,Roasted seeds eaten as a salty snack
+Sunflower Seeds,Snack,40g,210,8,6,17,2,Roasted and salted seeds popular with tea
+Biscuits (Biscot),Snack,50g,220,4,30,10,1,Sweet butter biscuits served with tea
+Popcorn (Fashar),Snack,30g,120,3,20,4,4,Air-popped corn snack seasoned with salt
+Feteer with Honey and Cream,Breakfast,200g,520,10,52,28,2,Flaky layered pastry served sweet with honey and cream
+Baladi Bread with Cheese,Breakfast,150g,345,14,35,15,2,Simple breakfast of baladi bread and white cheese
+Boiled Fava Beans,Breakfast,200g,190,12,30,2,8,Soft boiled fava beans served with cumin and oil
+Cheese and Tomato Sandwich,Breakfast,180g,325,14,35,12,3,Cheese sandwich with tomato slices and cucumber
+Omelet with Vegetables,Breakfast,200g,245,14,8,18,3,Egg omelet mixed with onions and green peppers
+Fava Bean Falafel Sandwich,Breakfast,220g,335,13,38,14,5,Taameya stuffed in baladi bread with salad
+Scrambled Eggs with Tomatoes,Breakfast,200g,210,12,10,14,3,Sauteed tomato and egg breakfast dish
+Fool with Tahini Sauce,Breakfast,250g,205,13,25,6,7,Fava beans mashed and mixed with tahini garlic lemon
+Cheese Pie (Feteer Gebna),Breakfast,180g,395,15,30,22,2,Layered pastry filled with white cheese
+Zabadi with Honey,Breakfast,150g,165,6,28,4,0,Yogurt topped with honey and nuts
+Beef Kebabs,Main Dish,250g,475,36,8,32,0,Grilled skewered beef cubes with spices
+Chicken Maqluba,Main Dish,300g,420,30,45,10,4,Upside-down rice and chicken dish with eggplant and tomato
+Lamb Chops (Kharouf Mashwi),Main Dish,250g,520,40,5,38,0,Charcoal-grilled lamb chops served with salad
+Stuffed Peppers,Main Dish,250g,285,12,40,10,5,Peppers filled with rice herbs and tomato sauce
+Chicken Biryani (Egyptian style),Main Dish,350g,465,32,50,14,3,Rice cooked with chicken and mild spices
+Beef with Green Beans,Main Dish,300g,375,28,28,15,5,Beef stew cooked with green beans and tomato sauce
+Fish Tagine with Vegetables,Main Dish,300g,365,32,22,15,3,White fish baked with vegetables in clay pot
+Mombar with Liver,Main Dish,200g,385,22,28,22,3,Stuffed intestines with rice and bits of liver
+Pigeon Soup,Main Dish,250g,330,26,15,18,1,Rich broth with pigeon meat and rice
+Grilled Meat Platter,Main Dish,300g,510,38,10,32,0,Mixed grill of kofta kebab and liver served with bread
+Stuffed Vine Leaves (Cold),Appetizer,200g,260,7,42,8,5,Served chilled with olive oil and lemon
+Baked Potatoes with Tahini,Appetizer,150g,225,4,32,10,4,Roasted potatoes topped with tahini and parsley
+Pickled Eggplant,Appetizer,100g,110,2,8,7,3,Spicy pickled eggplant stuffed with garlic and chili
+Cucumber Yogurt Salad,Appetizer,120g,90,4,8,4,2,Cold salad with yogurt cucumber and garlic
+Fried Cheese Cubes (Gebna Maqly),Appetizer,100g,295,15,5,25,0,Fried cheese cubes served with bread
+Beetroot Salad,Appetizer,150g,105,2,18,3,3,Boiled beetroot salad with lemon and garlic
+Lentil Salad,Appetizer,150g,185,10,25,5,6,Salad with lentils onion parsley and lemon
+Tahini Eggplant Dip,Appetizer,100g,135,3,12,8,3,Roasted eggplant blended with tahini and garlic
+Cabbage Rolls (Kromb Mahshi),Appetizer,200g,285,8,45,8,5,Stuffed cabbage leaves with rice and herbs
+Potato Salad,Appetizer,150g,165,4,25,6,2,Boiled potatoes mixed with lemon and parsley
+Karkadeh (Hibiscus Tea),Drink,250ml,45,0,12,0,0,Sweet red hibiscus tea served cold or hot
+Sugarcane Juice (Aseer Asab),Drink,300ml,180,0,44,0,0,Freshly pressed sugarcane juice
+Sobia,Drink,250ml,190,4,35,3,0,Cold milky drink with coconut and rice flavor
+Tamr Hindi (Tamarind Juice),Drink,250ml,130,0,32,0,1,Tangy tamarind drink often served chilled
+Lemon Mint Juice,Drink,300ml,120,1,30,0,1,Refreshing lemon juice blended with mint
+Qamar El Din (Apricot Drink),Drink,250ml,140,1,34,0,0,Traditional apricot juice made from dried paste
+Carob Drink (Kharoub),Drink,250ml,160,1,38,0,0,Sweet dark carob juice popular in Ramadan
+Mango Juice,Drink,300ml,160,1,38,0,1,Fresh mango drink widely available in summer
+Rice Milk (Aseer Roz),Drink,250ml,145,4,26,3,0,Sweet rice-based milk drink flavored with vanilla
+Tea with Mint,Drink,200ml,20,0,3,0,0,Black tea brewed with fresh mint leaves
+Oats,Breakfast,100g,380,13,67,7,8,Whole grain oats rich in fiber and ideal for breakfast porridge
+Boiled Eggs,Breakfast,100g,155,13,1.1,11,0,Simple boiled eggs high in protein and healthy fats
+Fava Beans (Foul),Breakfast,150g,210,12,30,6,10,Stewed fava beans with olive oil and cumin
+Greek Yogurt,Breakfast,100g,59,10,3.6,0.4,0,Thick strained yogurt high in protein and low in fat
+Cheese Omelette,Breakfast,120g,220,15,1,17,0,Egg omelette cooked with cheese and herbs
+Ful & Taameya Plate,Breakfast,200g,350,13,40,15,6,Combo of fava beans and falafel served with bread
+Honey with Tahini,Breakfast,50g,180,3,20,9,1,Sweet tahini spread mixed with honey
+Milk with Oats,Breakfast,250g,220,9,35,5,3,Warm oats cooked in milk for a nutritious breakfast
+Banana Pancakes,Breakfast,200g,310,8,55,8,3,Fluffy pancakes made with mashed bananas
+Vegetable Eggah,Breakfast,200g,245,16,8,17,2,Egyptian-style vegetable omelette similar to frittata
+Grilled Chicken Breast,Main Dish,150g,247,46,0,5,0,Lean chicken breast grilled with herbs
+Beef Kofta,Main Dish,150g,300,26,3,20,1,Grilled minced beef skewers with spices
+Molokhia with Rice,Main Dish,200g,260,8,40,8,4,Jute leaf stew served with white rice
+Mahshi (Stuffed Vegetables),Main Dish,250g,330,9,45,12,6,Vegetables stuffed with rice and herbs
+Koshari,Main Dish,250g,400,13,70,8,8,Popular Egyptian dish with rice lentils pasta and tomato sauce
+Grilled Fish,Main Dish,150g,210,34,0,7,0,Fresh fish grilled with lemon and cumin
+Chicken Shawarma,Main Dish,150g,300,28,5,16,2,Marinated chicken slices served in pita with tahini
+Beef Steak,Main Dish,200g,350,45,0,18,0,Grilled beef steak served with vegetables or rice
+Macarona Bechamel,Main Dish,300g,445,20,42,22,2,Baked pasta with ground meat and creamy bechamel sauce
+Sayadieh (Fish Rice),Main Dish,300g,465,35,45,16,3,Spiced fish with caramelized onion rice
+Hummus Dip,Appetizer,100g,164,8,14,9,6,Mashed chickpeas blended with tahini lemon and garlic
+Tahini Salad,Appetizer,50g,285,6,6,25,3,Sesame paste mixed with lemon garlic and parsley
+Baba Ghanoush,Appetizer,100g,120,3,10,7,5,Roasted eggplant dip with tahini and lemon
+Green Salad,Appetizer,100g,40,2,6,1,2,Fresh salad of tomato cucumber and onion
+Dukkah with Bread,Appetizer,30g,145,4,8,12,3,Nutty spice mix served with bread and olive oil
+Stuffed Grape Leaves,Appetizer,200g,290,8,45,8,5,Vine leaves stuffed with rice herbs and spices
+Fried Eggplant Slices,Appetizer,150g,285,5,20,18,4,Fried eggplant slices with garlic and lemon dressing
+Lentil Soup,Appetizer,200g,180,10,25,3,5,Hearty red lentil soup with cumin and garlic
+Vegetable Soup,Appetizer,200g,70,2,10,2,3,Light vegetable broth with carrots and celery
+Falafel (Taameya),Appetizer,100g,333,13,32,18,6,Deep-fried fava bean patties with herbs
+Mixed Nuts,Snack,30g,180,6,6,15,2,Assorted nuts like almonds and walnuts high in healthy fats
+Dates,Snack,40g,110,1,30,0,3,Natural sweet dried fruit rich in fiber
+Protein Bar,Snack,60g,220,20,25,5,2,Energy bar high in protein and carbs for athletes
+Popcorn,Snack,30g,120,3,22,3,4,Air-popped corn lightly salted
+Boiled Corn,Snack,100g,96,3.4,21,1.5,2,Boiled sweet corn with a pinch of salt
+Rice Cake with Peanut Butter,Snack,50g,190,6,20,9,1,Rice cakes topped with peanut butter
+Apple with Peanut Butter,Snack,150g,210,4,28,9,4,Apple slices spread with peanut butter
+Cheese Sticks,Snack,50g,190,10,3,15,0,Deep-fried mozzarella cheese sticks
+Yogurt with Honey,Snack,150g,170,8,25,3,0,Creamy yogurt mixed with natural honey
+Granola Mix,Snack,60g,260,7,40,8,5,Crunchy oats and nuts sweetened with honey
+Guava Juice,Drink,250ml,140,2,32,0.5,2,Fresh guava juice rich in vitamin C
+Carrot Juice,Drink,250ml,120,1,28,0.3,1,Fresh carrot juice packed with beta-carotene
+Orange Juice,Drink,250ml,110,2,25,0.2,1,Natural orange juice full of vitamin C
+Smoothie (Banana Milk),Drink,300ml,250,9,40,5,2,Blended banana and milk smoothie
+Green Tea,Drink,250ml,2,0,0,0,0,Calorie-free antioxidant-rich tea
+Coffee (Black),Drink,200ml,2,0.3,0,0,0,Black brewed coffee without sugar
+Milk,Drink,250ml,160,8,12,8,0,Whole cow’s milk rich in protein and calcium
+Protein Shake,Drink,300ml,250,25,15,5,0,High-protein shake for recovery and muscle growth
+Sugarcane Juice,Drink,250ml,180,0,42,0,0,Fresh pressed sugarcane drink popular in Egypt
+Hibiscus Drink,Drink,250ml,100,0,25,0,0,Sweet red herbal tea made from hibiscus petals
+Egyptian White Rice,Staple,100g,130,2.7,28,0.3,0.4,Short-grain Egyptian rice cooked with ghee or oil
+Red Pasta (Macarona Bel Salsa),Staple,200g,290,10,45,7,3,Boiled pasta with spiced tomato sauce
+Baladi Bread (Aish Baladi),Staple,100g,250,9,52,1.5,4,Traditional Egyptian whole wheat flatbread baked in clay ovens
+White Bread,Staple,100g,265,8,50,2.5,2,Soft white sandwich bread made from refined flour
+Whole Wheat Bread,Staple,100g,247,12,41,2.5,6,Brown bread made with whole wheat flour for extra fiber
+Basmati Rice,Staple,100g,121,3.5,25,0.4,0.6,Long-grain aromatic rice used in light Egyptian dishes
+Egyptian Vermicelli,Staple,50g,180,6,35,1.5,2,Thin pasta often fried in butter and mixed with rice
+Plain White Pasta,Staple,100g,157,5.8,30,0.9,1.8,Simple boiled pasta made from durum wheat
+Brown Rice,Staple,100g,112,2.6,23,0.9,1.8,Unpolished whole-grain rice rich in fiber
+Couscous,Staple,100g,112,3.8,23,0.2,1,Small steamed semolina granules common in North Africa
+Bulgur Wheat (Freekeh),Staple,100g,83,3,19,0.2,4,Cracked wheat boiled and dried rich in fiber and minerals
+White Potatoes,Staple,150g,110,2,26,0.1,2.5,Boiled or mashed potatoes common side dish in Egyptian meals
+Sweet Potatoes,Staple,150g,135,2,32,0.2,4.2,Oven-roasted sweet potatoes naturally sweet and high in fiber
+Yellow Lentils,Staple,100g,120,9,20,0.4,8,Base for Egyptian lentil soup (shorbet ads)
+Brown Lentils,Staple,100g,116,9,20,0.4,8,Used in koshari and hearty lentil stews
+White Beans,Staple,100g,140,9,25,0.5,10,Common in Egyptian bean stew (fasolia)
+Chickpeas,Staple,100g,164,9,27,3,8,Used in hummus and taameya mixes
+Fava Beans (Dry),Staple,100g,341,26,58,1.5,25,Used to make foul medames and falafel
+Egyptian Ghee,Staple,15g,135,0,0,15,0,Clarified butter used for rice and pastries
+Olive Oil,Staple,15g,120,0,0,14,0,Healthy fat for cooking and salad dressing
+Vegetable Oil,Staple,15g,120,0,0,13,0,Common oil for frying and sautéing Egyptian dishes
+White Sugar,Staple,10g,40,0,10,0,0,Used for tea and desserts
+Flour (White),Staple,100g,364,10,76,1,2,"Used for bread, pasta, and desserts"
+Semolina (Solet),Staple,100g,360,12,72,1,3,Used in basbousa and couscous
+Corn Flour,Staple,100g,370,8,79,1,3,Used as thickener or for desserts
+Rice Flour,Staple,100g,366,6,80,0.6,2,Used for rice-based puddings or gluten-free recipes
+Pita Bread,Staple,100g,275,9,55,1,3,Round pocket bread served with almost every meal
+Boiled Macaroni,Staple,150g,210,7,40,1,1.5,Soft pasta used in many Egyptian casseroles
+White Rice with Vermicelli,Staple,200g,300,5,60,5,1,Rice cooked with fried vermicelli and ghee
+Bread Crumbs,Staple,50g,195,6,35,2,1.5,Used for coating fried foods like chicken or taameya
+Mashed Potatoes,Staple,150g,150,3,25,4,2,Creamy potatoes mixed with butter and milk
+Plain Boiled Rice,Staple,150g,205,4,45,0.5,0.5,Simple boiled rice served with stews
+Couscous with Ghee,Staple,150g,240,6,38,6,1,North African-style couscous mixed with ghee
+Cracked Wheat (Burgul),Staple,150g,150,5,34,1,5,Used in tabbouleh and meat stuffing
+Rice with Tomato Sauce,Staple,200g,280,6,55,3,2,White rice cooked with Egyptian red tomato sauce
+Bread with Tahini,Staple,100g,310,10,30,14,2,Common breakfast combo high in healthy fats
+Fried Potato Fries,Staple,100g,312,4,41,15,3,Golden fried potatoes served with sandwiches or main dishes
+Boiled Pasta with Butter,Staple,200g,330,9,45,10,2,Simple Egyptian comfort food
+Egyptian Goulash Pastry,Staple,150g,400,10,30,25,1,Thin layered pastry filled with minced meat and béchamel
+Rice Pudding (Roz Belaban),Staple,200g,220,8,35,5,0,Traditional Egyptian dessert with milk and sugar
+Fried Rice,Staple,200g,350,8,50,10,2,Rice sautéed with oil, onion, and spices
+Stuffed Rice (Mahshi Base),Staple,200g,300,7,55,8,4,Seasoned rice mixture used for stuffing vegetables

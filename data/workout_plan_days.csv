@@ -1,0 +1,25 @@
+workout_plan_day,split_name,day_number,focus,exercises,intensity,volume_sets
+Upper Body Day 1,Upper Lower,1,Upper Body,Barbell Bench Press Barbell Row Overhead Press Pull-ups Barbell Curl Tricep Pushdown,Moderate,18-24
+Lower Body Day 1,Upper Lower,2,Lower Body,Barbell Squat Romanian Deadlift Leg Press Leg Curls Calf Raises,High,18-22
+Upper Body Day 2,Upper Lower,3,Upper Body,Incline Dumbbell Press Lat Pulldown Dumbbell Shoulder Press Seated Cable Row Dumbbell Curl Overhead Tricep Extension,Moderate,18-24
+Lower Body Day 2,Upper Lower,4,Lower Body,Deadlift Bulgarian Split Squat Leg Extensions Walking Lunges Leg Press Calf Raise,High,18-22
+Push Day 1,Push Pull Legs,1,Push Muscles,Barbell Bench Press Overhead Press Incline Dumbbell Press Lateral Raises Tricep Pushdown Overhead Tricep Extension,High,20-26
+Pull Day 1,Push Pull Legs,2,Pull Muscles,Deadlift Pull-ups Barbell Row Face Pulls Barbell Curl Hammer Curl,High,20-24
+Leg Day 1,Push Pull Legs,3,Legs,Barbell Squat Romanian Deadlift Leg Press Leg Curls Leg Extensions Calf Raises,High,22-26
+Push Day 2,Push Pull Legs,4,Push Muscles,Incline Dumbbell Press Dumbbell Shoulder Press Dips Cable Crossover Front Raises Tricep Dips Close-Grip Bench Press,High,20-26
+Pull Day 2,Push Pull Legs,5,Pull Muscles,Barbell Row Lat Pulldown T-Bar Row Single-Arm Dumbbell Row Cable Curl Concentration Curl,High,20-24
+Leg Day 2,Push Pull Legs,6,Legs,Hack Squat Walking Lunges Bulgarian Split Squat Leg Curls Leg Extensions Leg Press Calf Raise,High,22-26
+Chest and Back,Arnold Split,1,Chest Back,Barbell Bench Press Barbell Row Incline Dumbbell Press Pull-ups Dumbbell Flyes Seated Cable Row,Very High,24-28
+Shoulders,Arnold Split,2,Shoulders,Overhead Press Lateral Raises Arnold Press Front Raises Reverse Flyes Upright Row,High,22-26
+Arms,Arnold Split,3,Arms,Barbell Curl Tricep Pushdown Hammer Curl Skull Crushers Concentration Curl Overhead Tricep Extension Cable Curl Kickbacks,Very High,24-30
+Legs,Arnold Split,4,Legs,Barbell Squat Romanian Deadlift Leg Press Leg Extensions Leg Curls Walking Lunges Calf Raises,Very High,26-30
+Chest and Arms,Arnold Split,5,Chest Arms,Barbell Bench Press Dumbbell Curl Incline Dumbbell Press Tricep Pushdown Cable Crossover Barbell Curl Close-Grip Bench Press,High,24-28
+Back and Shoulders,Arnold Split,6,Back Shoulders,Deadlift Overhead Press Pull-ups Lateral Raises T-Bar Row Front Raises,High,22-26
+Chest Day,Bro Split,1,Chest,Barbell Bench Press Incline Dumbbell Press Decline Bench Press Dumbbell Flyes Cable Crossover Dips,Very High,22-28
+Back Day,Bro Split,2,Back,Deadlift Barbell Row Pull-ups Lat Pulldown Seated Cable Row T-Bar Row Single-Arm Dumbbell Row,Very High,24-28
+Shoulder Day,Bro Split,3,Shoulders,Overhead Press Dumbbell Shoulder Press Lateral Raises Front Raises Reverse Flyes Arnold Press Face Pulls,Very High,24-28
+Leg Day,Bro Split,4,Legs,Barbell Squat Romanian Deadlift Leg Press Leg Extensions Leg Curls Walking Lunges Calf Raises Hack Squat,Very High,28-32
+Arm Day,Bro Split,5,Arms,Barbell Curl Tricep Pushdown Hammer Curl Overhead Tricep Extension Preacher Curl Skull Crushers Cable Curl Tricep Dips,Very High,26-32
+Full Body A,Full Body,1,Total Body,Barbell Squat Barbell Bench Press Barbell Row Overhead Press Romanian Deadlift Pull-ups Plank,Moderate,20-24
+Full Body B,Full Body,2,Total Body,Deadlift Incline Dumbbell Press Lat Pulldown Dumbbell Shoulder Press Leg Press Barbell Curl Tricep Pushdown,Moderate,20-24
+Full Body C,Full Body,3,Total Body,Barbell Squat Dumbbell Flyes Seated Cable Row Lateral Raises Bulgarian Split Squat Hammer Curl Overhead Tricep Extension,Moderate,20-24

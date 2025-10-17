@@ -1,0 +1,58 @@
+exercise_name,muscle_group,equipment,difficulty,sets_beginner,sets_intermediate,sets_advanced,reps_range,rest_seconds,calories_per_set,exercise_type,instructions
+Barbell Bench Press,Chest,Barbell,Intermediate,3,4,5,8-12,90,45,Compound,Lie on bench lower bar to chest press up to full extension
+Incline Dumbbell Press,Chest,Dumbbells,Intermediate,3,4,4,8-12,90,40,Compound,Set bench to 30-45 degrees press dumbbells from chest level
+Decline Bench Press,Chest,Barbell,Intermediate,3,3,4,8-12,90,42,Compound,Set bench to decline position lower bar to lower chest press up
+Dumbbell Flyes,Chest,Dumbbells,Beginner,3,3,4,10-15,60,30,Isolation,Lie flat open arms wide in arc motion squeeze chest at top
+Cable Crossover,Chest,Cable Machine,Beginner,3,3,4,12-15,60,28,Isolation,Stand between cables bring hands together across body
+Push-ups,Chest,Bodyweight,Beginner,3,4,5,12-20,60,25,Compound,Hands shoulder-width lower body to ground push back up
+Dips,Chest,Parallel Bars,Intermediate,3,3,4,8-12,90,38,Compound,Lean forward lower body until elbows at 90 degrees push up
+Pec Deck Machine,Chest,Machine,Beginner,3,3,4,12-15,60,26,Isolation,Sit with arms on pads bring arms together squeezing chest
+Barbell Squat,Legs,Barbell,Intermediate,3,4,5,8-12,120,55,Compound,Bar on upper back squat down until thighs parallel push through heels
+Romanian Deadlift,Legs,Barbell,Intermediate,3,4,4,8-12,90,48,Compound,Hinge at hips lower bar along legs keep back straight return to standing
+Leg Press,Legs,Machine,Beginner,3,4,5,10-15,90,42,Compound,Sit in machine push platform away with feet hip-width apart
+Leg Extensions,Legs,Machine,Beginner,3,3,4,12-15,60,30,Isolation,Sit in machine extend legs lifting weight with quadriceps
+Leg Curls,Legs,Machine,Beginner,3,3,4,12-15,60,28,Isolation,Lie face down curl legs bringing heels toward glutes
+Bulgarian Split Squat,Legs,Dumbbells,Intermediate,3,3,4,10-12,75,35,Compound,Rear foot elevated on bench lunge down with front leg
+Walking Lunges,Legs,Dumbbells,Beginner,3,3,4,12-16,60,40,Compound,Step forward lower back knee toward ground alternate legs
+Calf Raises,Legs,Machine,Beginner,3,4,5,15-20,45,20,Isolation,Stand on platform raise heels as high as possible lower slowly
+Leg Press Calf Raise,Legs,Machine,Beginner,3,3,4,15-20,45,22,Isolation,In leg press machine press through toes to raise weight
+Hack Squat,Legs,Machine,Intermediate,3,4,4,10-12,90,45,Compound,Stand in hack squat machine lower body to 90 degrees push up
+Deadlift,Back,Barbell,Advanced,3,4,5,5-8,120,60,Compound,Bar on floor hinge and grip bar lift by extending hips and knees
+Barbell Row,Back,Barbell,Intermediate,3,4,5,8-12,90,45,Compound,Bend at hips pull bar to lower chest squeeze shoulder blades together
+Pull-ups,Back,Pull-up Bar,Intermediate,3,3,4,6-12,90,40,Compound,Hang from bar pull body up until chin over bar lower controlled
+Lat Pulldown,Back,Cable Machine,Beginner,3,4,4,10-12,75,35,Compound,Sit at machine pull bar down to upper chest squeeze lats
+Seated Cable Row,Back,Cable Machine,Beginner,3,4,4,10-12,75,33,Compound,Sit at machine pull handle to torso keep back straight
+T-Bar Row,Back,Barbell,Intermediate,3,4,4,8-12,90,42,Compound,Straddle bar pull handle to chest keep core tight
+Single-Arm Dumbbell Row,Back,Dumbbells,Beginner,3,4,4,10-12,60,32,Compound,One knee on bench row dumbbell to hip squeeze at top
+Face Pulls,Back,Cable Machine,Beginner,3,3,4,15-20,60,25,Isolation,Pull rope to face level externally rotate shoulders
+Hyperextensions,Back,Bench,Beginner,3,3,4,12-15,60,28,Isolation,Lie face down on bench lower torso down raise back up
+Overhead Press,Shoulders,Barbell,Intermediate,3,4,5,8-12,90,42,Compound,Press bar from shoulders to overhead full extension
+Dumbbell Shoulder Press,Shoulders,Dumbbells,Beginner,3,4,4,8-12,75,38,Compound,Sit with dumbbells at shoulders press overhead to full extension
+Lateral Raises,Shoulders,Dumbbells,Beginner,3,4,5,12-15,60,26,Isolation,Stand with dumbbells at sides raise arms out to shoulder height
+Front Raises,Shoulders,Dumbbells,Beginner,3,3,4,12-15,60,24,Isolation,Hold dumbbells in front raise forward to shoulder level
+Reverse Flyes,Shoulders,Dumbbells,Beginner,3,3,4,12-15,60,25,Isolation,Bend at hips raise arms out to sides squeezing rear delts
+Arnold Press,Shoulders,Dumbbells,Intermediate,3,3,4,8-12,75,36,Compound,Start palms facing you rotate and press overhead
+Upright Row,Shoulders,Barbell,Beginner,3,3,4,10-12,60,30,Compound,Pull bar up along body to chin level elbows high
+Cable Lateral Raise,Shoulders,Cable Machine,Beginner,3,3,4,12-15,60,24,Isolation,Stand sideways to cable pull across body to shoulder height
+Barbell Curl,Arms,Barbell,Beginner,3,3,4,8-12,60,28,Isolation,Stand with bar curl up squeezing biceps lower controlled
+Dumbbell Curl,Arms,Dumbbells,Beginner,3,3,4,10-12,60,26,Isolation,Stand or sit curl dumbbells up alternating or together
+Hammer Curl,Arms,Dumbbells,Beginner,3,3,4,10-12,60,27,Isolation,Hold dumbbells neutral grip curl up like hammering motion
+Preacher Curl,Arms,Barbell,Beginner,3,3,4,10-12,60,25,Isolation,Arms on pad curl bar up isolating biceps
+Cable Curl,Arms,Cable Machine,Beginner,3,3,4,12-15,45,24,Isolation,Stand at cable curl bar or rope up squeeze at top
+Concentration Curl,Arms,Dumbbells,Beginner,3,3,3,10-12,45,23,Isolation,Sit elbow on inner thigh curl dumbbell up squeeze bicep
+Tricep Dips,Arms,Parallel Bars,Intermediate,3,3,4,8-12,75,35,Compound,Keep body upright lower until elbows 90 degrees push up
+Tricep Pushdown,Arms,Cable Machine,Beginner,3,3,4,12-15,60,26,Isolation,Stand at cable push bar or rope down extend arms fully
+Overhead Tricep Extension,Arms,Dumbbell,Beginner,3,3,4,10-12,60,28,Isolation,Hold dumbbell overhead lower behind head extend back up
+Skull Crushers,Arms,Barbell,Intermediate,3,3,4,10-12,75,30,Isolation,Lie on bench lower bar to forehead extend arms up
+Close-Grip Bench Press,Arms,Barbell,Intermediate,3,4,4,8-12,75,40,Compound,Grip bar narrow lower to chest press up focusing on triceps
+Kickbacks,Arms,Dumbbells,Beginner,3,3,4,12-15,45,22,Isolation,Bend at hips extend arm back squeezing tricep
+Plank,Core,Bodyweight,Beginner,3,4,5,30-60s,60,15,Isometric,Hold push-up position on forearms keep body straight
+Crunches,Core,Bodyweight,Beginner,3,4,5,15-25,45,18,Isolation,Lie on back curl shoulders up toward knees
+Hanging Leg Raises,Core,Pull-up Bar,Intermediate,3,3,4,10-15,60,30,Isolation,Hang from bar raise legs up to 90 degrees lower controlled
+Russian Twists,Core,Bodyweight,Beginner,3,4,4,20-30,45,25,Isolation,Sit with feet up rotate torso side to side
+Cable Crunches,Core,Cable Machine,Beginner,3,4,4,15-20,45,28,Isolation,Kneel at cable pull down crunching abs
+Ab Wheel Rollout,Core,Ab Wheel,Advanced,3,3,4,8-12,75,32,Compound,On knees roll wheel forward extend body roll back
+Mountain Climbers,Core,Bodyweight,Beginner,3,4,5,20-30,45,35,Compound,Push-up position drive knees to chest alternating quickly
+Bicycle Crunches,Core,Bodyweight,Beginner,3,4,4,20-30,45,22,Isolation,Lie on back bring opposite elbow to knee alternating
+Side Plank,Core,Bodyweight,Beginner,3,3,4,30-45s,45,12,Isometric,Lie on side prop up on forearm hold body straight
+Decline Sit-ups,Core,Bench,Intermediate,3,3,4,12-20,60,28,Isolation,Lie on decline bench curl up toward knees
