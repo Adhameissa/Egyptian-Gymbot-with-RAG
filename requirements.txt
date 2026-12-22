@@ -1,8 +1,6 @@
 streamlit
 pandas
-numpy
-scikit-learn
-google-generativeai
-python-dotenv
+rank-bm25
 PyPDF2
-plotly
+python-dotenv
+langchain-openai>=0.3,<0.4

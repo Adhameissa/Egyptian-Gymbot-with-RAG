@@ -1,0 +1,9 @@
+food_name,category,serving_size,calories,protein_g,carbs_g,fat_g,fiber_g,description,source
+Grilled Bolti Fillet,Main Dish,150g,195,39,0,4,0,Grilled tilapia fish,estimate
+Grilled Lean Beef,Main Dish,120g,240,34,0,11,0,Lean beef,estimate
+Lentil and Chickpea Stew,Main Dish,300g,330,18,52,6,14,Plant protein stew,estimate
+Fava Bean and Tomato Stew,Main Dish,300g,270,17,40,6,12,Plant protein fava beans,estimate
+Tofu Vegetable Saute,Main Dish,250g,240,20,12,13,4,Plant protein tofu,estimate
+Egg White Omelet with Vegetables,Breakfast,200g,130,20,6,3,2,Eggs and vegetables,estimate
+Cottage Cheese (Areesh),Dairy,150g,150,22,5,5,0,Low fat Egyptian cheese,estimate
+Lupin Beans (Termes),Snack,100g,119,16,10,3,3,Boiled lupin,estimate

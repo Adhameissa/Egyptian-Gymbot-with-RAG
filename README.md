@@ -1,138 +1,74 @@
-# Egyptian Gym & Nutrition Assistant (GYMBOT)
+# Egyptian Gym & Nutrition Assistant
 
-An AI-powered fitness and nutrition assistant tailored for Egyptian foods and common training splits. It runs as a Streamlit app, reads your CSV datasets, and uses Google's Gemini to answer questions, generate personalized workout/nutrition plans, and explore foods/exercises.
+GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian foods and practical training plans. Profile targets, meals, and workouts are calculated in Python from the CSV files. Questions are answered from those files and the Gym Book, with Groq used only to phrase the retrieved notes.
 
 ## Features
 
-- Personalized dashboard with profile, quick stats, and recommendations
-- One-click full workout + nutrition plan based on CSV data and your profile
-- Q&A chat about exercises, splits, foods, calories, and intensity guidelines
-- Nutrition Center: filter/search foods, meal nutrition calculator, and data explorer
-- Simple RAG over CSVs (TF‑IDF) for relevant foods/exercises
-- Optional PDF snippet extraction from `data/Gym Book.pdf`
+- Profile-based weekly training and daily calorie, protein, carb, fat, and fiber targets
+- Training days affect the calorie estimate, and a medical flag blocks a deficit or surplus
+- Workout splits, intensity, and weekly set targets come from the planning CSVs
+- Goal changes rep range and rest; level and equipment decide which exercises are used
+- Egyptian meals with diet tags inferred from names and descriptions
+- Swap a food, shuffle a day or the week, and download the meals, shopping list, or training plan
+- Separate search over foods, exercises, training guides, and the Gym Book
+- Chat keeps the thread and can see the current plan
+- Split aliases such as PPL and Arnold route to the matching table-backed plan
+- Exercise and food questions use exact catalog rows; general questions retrieve source rows before an optional Groq phrasing step
 
-## Project Structure
+## Run locally
 
-```
-.
-├─ app.py                # Main Streamlit app
-├─ src/
-│  ├─ chatbot.py         # Core bot logic (Gemini + CSV + RAG)
-│  ├─ data_processor.py  # Loads/normalizes CSV datasets
-│  ├─ simple_rag.py      # TF‑IDF retrieval over foods/exercises
-│  ├─ meal_planner.py    # Rule-based meal planner
-│  ├─ nutrition_calculator.py
-│  └─ utils.py           # Plotly helpers, charts, calculators
-├─ data/                 # CSVs and optional Gym Book PDF
-│  ├─ exercises.csv
-│  ├─ food.csv
-│  ├─ workout_splits.csv (optional)
-│  ├─ workout_plan_days.csv (optional)
-│  ├─ intensity_guidelines.csv (optional)
-│  ├─ muscle_group_volume.csv (optional)
-│  └─ training_frequency.csv (optional)
-├─ chroma_db/            # (not required for current version)
-├─ test_app.py           # Simple Streamlit smoke test
-├─ test_exact_data.py    # CLI test for exact profile
-├─ requirements.txt
-└─ README.md
-```
-
-## Requirements
-
-- Python 3.10+
-- Google Gemini API key
-- CSV data files in `data/` (see below)
-
-Install Python dependencies:
+Use Python 3.10 or newer.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Environment Setup
+Create a `.env` file in the project root:
 
-Create a `.env` file in the project root with your Gemini key:
-
-```
-GOOGLE_API_KEY=your_gemini_api_key_here
-```
-
-Tip: You can verify your key and see available models by running:
-
-```bash
-python check_models.py
+```dotenv
+GROQ_API_KEY=your_groq_api_key
+# Optional; defaults to llama-3.3-70b-versatile
+GROQ_MODEL=llama-3.3-70b-versatile
 ```
 
-## Data Setup (CSV files)
-
-Place your CSV files in the `data/` directory. Minimum recommended:
-
-- `food.csv` — columns like: `food_name, category, serving_size, calories, protein_g, carbs_g, fat_g, fiber_g, description`
-- `exercises.csv` — columns like: `exercise_name, muscle_group, equipment, difficulty, reps_range, sets_beginner, sets_intermediate, sets_advanced, instructions, exercise_type`
-
-Optional (improves plans and Q&A):
-
-- `workout_splits.csv`
-- `workout_plan_days.csv`
-- `intensity_guidelines.csv`
-- `muscle_group_volume.csv`
-- `training_frequency.csv`
-- `Gym Book.pdf` (for optional snippet extraction)
-
-The app is defensive and will fall back to reasonable defaults if some CSVs are missing.
-
-## How to Run
-
-Start the main app:
+Then run:
 
 ```bash
 streamlit run app.py
 ```
 
-Test app quick check:
+The app still builds plans when no Groq key is set; Ask then shows the closest data rows. Run the local checks with:
 
 ```bash
-streamlit run test_app.py
+py -3 test_engine.py
+py -3 test_fixes.py
+py -3 simulate_chat.py
+py -3 test_scenarios.py
 ```
 
-Exact-data CLI test:
+`test_engine.py` checks targets, equipment, volume caps, diet tags, and search routing. `test_fixes.py` covers safety and chat regressions. `simulate_chat.py` prints representative conversations. `test_scenarios.py` exercises split aliases, profile constraints, source retrieval, and plan balance across 55 scenarios.
 
-```bash
-python test_exact_data.py
-```
+## Data
 
-Then open the Streamlit UI (it prints a local URL). Configure your profile in the sidebar and explore the tabs: Dashboard, Personalized Plan, Ask Questions, Nutrition Center.
+CSV files in `data/` are the source of truth. `food.csv`, `food_extra.csv`, and `food_web.csv` supply servings and macros. `exercises.csv`, `exercises_extra.csv`, and `exercises_web.csv` supply muscles, equipment, difficulty, and instructions. `workout_splits.csv`, `workout_plan_days.csv`, `intensity_guidelines.csv`, `muscle_group_volume.csv`, and `training_frequency.csv` drive the weekly training plan. `recipes.csv` is searchable with foods. `Gym Book.pdf` is chunked for search.
 
-## What the Bot Does
+Diet tags are inferred from food names and descriptions. They are a filter, not an allergen guarantee.
 
-- Reads your profile (age, gender, height, weight, experience, goal, equipment, available days)
-- Loads CSVs into dataframes and builds TF‑IDF indices for fast lookups
-- Calculates TDEE and derives calorie/protein targets per goal
-- Generates a weekly workout split (uses `workout_plan_days.csv` when available, otherwise a robust fallback)
-- Creates a realistic daily meal plan with serving sizes using only foods from `food.csv`
-- Answers questions using a blend of:
-  - CSV data lookups (foods, exercises, intensity)
-  - Simple RAG over CSVs for relevant items
-  - Gemini for phrasing and additional context
+## Egyptian meal planning approach
 
-## Troubleshooting
+The daily menu follows familiar meal combinations represented in the food catalog: breakfast choices such as ful, eggs, cheese, and baladi bread; lunch or dinner built from a main dish, rice/pasta/bread, and salad or vegetables; and a lighter dairy, fruit, or snack option. Portion sizes are adjusted against calorie, protein, fat, and fiber targets. The cultural structure is informed by research describing the place of bread, legumes, dairy, vegetables, and animal proteins in Egyptian diets, while the planner pairs staples with protein and vegetables rather than treating high staple intake as a health target. See the [WHO Eastern Mediterranean food habits paper](https://applications.emro.who.int/emhj/1006/10_6_2004_898_915.pdf), [urban Egyptian dietary pattern study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6964731/), and [OECD nutrition overview for Egypt](https://www.oecd.org/en/publications/policies-for-the-future-of-farming-and-food-in-egypt_cab0cefd-en/full-report/strengthening-food-security-and-nutrition-in-egypt_8c70f45d.html).
 
-If initialization fails:
-- Ensure `.env` has `GOOGLE_API_KEY`
-- Verify `data/food.csv` and `data/exercises.csv` exist and are readable
-- Reinstall dependencies: `pip install --upgrade -r requirements.txt`
+The food catalog includes plain cooked legumes, chicken and tuna, whole grains, oats, fresh produce, and measured snack options. Added ingredient-level entries are attributed in the `source` column to [USDA FoodData Central](https://fdc.nal.usda.gov/api-guide/); composite Egyptian dishes remain estimates from the project dataset because recipes and oil quantities vary.
 
-If PDF extraction is needed, ensure `PyPDF2` is installed and `data/Gym Book.pdf` is present.
+Workout prescriptions use the split tables, then scale sets, reps, and rest from the intensity guide for the person's level and goal. Weekly sets are kept inside `muscle_group_volume.csv` when the available exercises allow it. These are practical defaults, not a clinical prescription. The rationale draws on the [2026 ACSM resistance training review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/) and [WHO activity guidance](https://www.ncbi.nlm.nih.gov/sites/books/NBK566046/), which supports major-muscle strengthening on at least two days per week and recognizes home/bodyweight training options.
 
-If plots don’t render, ensure `plotly` is installed.
+## Architecture
+
+- `app.py`: Streamlit profile, meal and training screens, and chat history
+- `src/engine.py`: profile targets, meal and workout generation, exact catalog lookups, BM25 retrieval, and Gym Book indexing
+- `src/smart.py`: chat intent routing, split aliases, injury-aware exercise filtering, and plan checks
+- `data/`: editable source datasets
 
 ## Notes
 
-- This project focuses on Egyptian cuisine naming; ensure your `food.csv` uses the same names the app expects or adapt accordingly.
-- No external vector DB is required; the included RAG is TF‑IDF based.
-- The app is designed to work fully offline except for Gemini API calls.
-
----
-
-Made with 💪 for fitness and good Egyptian food.
+Nutrition values are estimates from the dataset. Plans are general fitness guidance and should be adjusted for allergies, medical conditions, and individual needs.

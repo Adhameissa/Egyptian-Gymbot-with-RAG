@@ -1,0 +1,11 @@
+exercise_name,muscle_group,equipment,difficulty,sets_beginner,sets_intermediate,sets_advanced,reps_range,rest_seconds,calories_per_set,exercise_type,instructions
+Bodyweight Squat,Legs,Bodyweight,Beginner,3,4,4,12-20,60,20,Compound,Sit back and down with chest up then stand
+Glute Bridge,Legs,Bodyweight,Beginner,3,3,4,12-20,60,15,Isolation,Lie on back and lift hips squeezing glutes
+Reverse Lunge,Legs,Bodyweight,Beginner,3,3,4,8-12,60,20,Compound,Step back and lower then drive up
+Incline Push-up,Chest,Bodyweight,Beginner,3,3,4,8-15,60,18,Compound,Hands on a sturdy raised surface
+Towel Door Row,Back,Bodyweight,Beginner,3,3,4,10-15,60,18,Compound,Hold a towel around a solid post and row your body in
+Prone Y Raise,Back,Bodyweight,Beginner,2,3,4,10-15,45,10,Isolation,Lie face down and raise arms in a Y
+Pike Push-up,Shoulders,Bodyweight,Intermediate,3,3,4,6-12,90,22,Compound,Hips high and lower head toward floor
+Wall Slide,Shoulders,Bodyweight,Beginner,2,3,3,10-15,45,8,Isolation,Back to wall and slide arms up
+Close-grip Incline Push-up,Arms,Bodyweight,Beginner,3,3,4,8-15,60,16,Compound,Hands close on a raised surface
+Dead Bug,Core,Bodyweight,Beginner,3,3,4,8-12,45,10,Isolation,Keep lower back down while extending opposite limbs

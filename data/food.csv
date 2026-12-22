@@ -1,4 +1,4 @@
-food_name,category,serving_size,calories,protein_g,carbs_g,fat_g,fiber_g,description
+food_name,category,serving_size,calories,protein_g,carbs_g,fat_g,fiber_g,description,source
 Koshari,Main Dish,300g,420,14,68,12,8,Rice lentils pasta chickpeas with tomato sauce and fried onions
 Ful Medames,Breakfast,250g,187,12,28,4,10,Slow-cooked fava beans with olive oil lemon cumin
 Taameya (Falafel),Appetizer,100g,333,13,32,18,6,Deep-fried fava bean patties with herbs and spices
@@ -238,5 +238,21 @@ Fried Potato Fries,Staple,100g,312,4,41,15,3,Golden fried potatoes served with s
 Boiled Pasta with Butter,Staple,200g,330,9,45,10,2,Simple Egyptian comfort food
 Egyptian Goulash Pastry,Staple,150g,400,10,30,25,1,Thin layered pastry filled with minced meat and béchamel
 Rice Pudding (Roz Belaban),Staple,200g,220,8,35,5,0,Traditional Egyptian dessert with milk and sugar
-Fried Rice,Staple,200g,350,8,50,10,2,Rice sautéed with oil, onion, and spices
+Fried Rice,Staple,200g,350,8,50,10,2,Rice sautéed with oil onion and spices
 Stuffed Rice (Mahshi Base),Staple,200g,300,7,55,8,4,Seasoned rice mixture used for stuffing vegetables
+Cooked Lentils (plain),Main Dish,100g,116,9.0,20.1,0.4,7.9,Boiled lentils without added oil or salt; versatile in soups salads and rice dishes,USDA FoodData Central SR Legacy; cooked edible portion per 100 g
+Cooked Chickpeas (plain),Main Dish,100g,164,8.9,27.4,2.6,7.6,Boiled chickpeas without added oil or salt; use in hummus or salads,USDA FoodData Central SR Legacy; cooked edible portion per 100 g
+Cooked Fava Beans (plain),Breakfast,100g,110,7.6,19.7,0.4,5.4,Boiled broad beans without oil; plain base for ful medames,USDA FoodData Central SR Legacy; cooked edible portion per 100 g
+Roasted Chicken Breast (skinless),Main Dish,100g,165,31.0,0,3.6,0,Roasted skinless chicken breast; cooked weight,USDA FoodData Central SR Legacy; cooked edible portion per 100 g
+Canned Tuna in Water (drained),Main Dish,100g,116,25.5,0,0.8,0,Light tuna canned in water and drained; check label for sodium,USDA FoodData Central SR Legacy; drained edible portion per 100 g
+Brown Rice (cooked),Staple,100g,123,2.7,25.6,1.0,1.6,Cooked brown rice; a whole grain alternative to white rice,USDA FoodData Central SR Legacy; cooked edible portion per 100 g
+Rolled Oats (dry),Breakfast,40g,152,5.3,27.1,2.6,4.0,Dry rolled oats; cook with water or milk,USDA FoodData Central SR Legacy; dry edible portion per 40 g
+Tomato (fresh),Side Dish,100g,18,0.9,3.9,0.2,1.2,Fresh tomato for baladi salad and sandwiches,USDA FoodData Central SR Legacy; raw edible portion per 100 g
+Cucumber (fresh),Side Dish,100g,15,0.7,3.6,0.1,0.5,Fresh cucumber for baladi salad and yogurt dishes,USDA FoodData Central SR Legacy; raw edible portion per 100 g
+Spinach (cooked),Side Dish,100g,23,3.0,3.8,0.3,2.4,Boiled and drained spinach; serve with garlic or rice,USDA FoodData Central SR Legacy; cooked edible portion per 100 g
+Banana,Snack,100g,89,1.1,22.8,0.3,2.6,Fresh banana as a portable snack,USDA FoodData Central SR Legacy; raw edible portion per 100 g
+Apple,Snack,100g,52,0.3,13.8,0.2,2.4,Fresh apple with skin,USDA FoodData Central SR Legacy; raw edible portion per 100 g
+Orange,Snack,100g,47,0.9,11.8,0.1,2.4,Fresh orange,USDA FoodData Central SR Legacy; raw edible portion per 100 g
+Roasted Peanuts (unsalted),Snack,30g,176,7.7,4.8,15.0,2.6,Dry roasted unsalted peanuts; calorie dense so use a measured portion,USDA FoodData Central SR Legacy; roasted edible portion per 30 g
+Plain Low-fat Yogurt,Dairy,170g,107,8.9,12.0,2.6,0,Plain low-fat yogurt; check package for brand differences,USDA FoodData Central SR Legacy; plain yogurt per 170 g
+Potato (baked with skin),Staple,150g,140,3.8,31.7,0.2,3.3,Baked potato with skin,USDA FoodData Central SR Legacy; baked edible portion per 150 g

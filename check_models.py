@@ -1,23 +1,9 @@
-import google.generativeai as genai
+"""Check local Groq configuration without printing the secret key."""
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
-
-api_key = os.getenv('GOOGLE_API_KEY')
-if not api_key:
-    print("❌ GOOGLE_API_KEY not found in .env file")
+if os.getenv("GROQ_API_KEY"):
+    print(f"Groq key found; configured model: {os.getenv('GROQ_MODEL', 'llama-3.3-70b-versatile')}")
 else:
-    print("✅ API Key found")
-    genai.configure(api_key=api_key)
-    
-    # List available models
-    print("🔍 Checking available models...")
-    try:
-        models = genai.list_models()
-        for model in models:
-            print(f"📋 Model: {model.name}")
-            print(f"   Supported methods: {model.supported_generation_methods}")
-            print()
-    except Exception as e:
-        print(f"❌ Error listing models: {e}")
+    print("No Groq key found. Set GROQ_API_KEY in the project .env file.")
