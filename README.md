@@ -70,7 +70,19 @@ python -m streamlit run app.py
 
 ## 📸 Demo
 
-The local demo is available after starting Streamlit. Try a bodyweight profile, build the plan, then ask “Arnold split” and “How should I warm up before lifting?” The answers show their source labels. Screenshots and a hosted video have not been included in this repository.
+The following screenshots were captured from the running Streamlit app using the default home profile.
+
+### Meal planning
+
+![Meal targets and Egyptian meal plan](docs/screenshots/meals.png)
+
+### Training planning
+
+![Full-body training plan and weekly volume](docs/screenshots/training.png)
+
+### Chat with the saved plan
+
+![Chat answering a question about Day 2 with its source](docs/screenshots/chat.png)
 
 ## 📈 Results
 
