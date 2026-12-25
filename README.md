@@ -1,74 +1,123 @@
-# Egyptian Gym & Nutrition Assistant
+# 🚀 [Tips Hindawi](https://www.tipshindawi.com/) Challenge (June–July) 2026
 
-GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian foods and practical training plans. Profile targets, meals, and workouts are calculated in Python from the CSV files. Questions are answered from those files and the Gym Book, with Groq used only to phrase the retrieved notes.
+This repository is my official submission for the **Tips Hindawi Challenge (June–July) 2026**.
 
-## Features
+## 👤 Participant
 
-- Profile-based weekly training and daily calorie, protein, carb, fat, and fiber targets
-- Training days affect the calorie estimate, and a medical flag blocks a deficit or surplus
-- Workout splits, intensity, and weekly set targets come from the planning CSVs
-- Goal changes rep range and rest; level and equipment decide which exercises are used
-- Egyptian meals with diet tags inferred from names and descriptions
-- Swap a food, shuffle a day or the week, and download the meals, shopping list, or training plan
-- Separate search over foods, exercises, training guides, and the Gym Book
-- Chat keeps the thread and can see the current plan
-- Split aliases such as PPL and Arnold route to the matching table-backed plan
-- Exercise and food questions use exact catalog rows; general questions retrieve source rows before an optional Groq phrasing step
+| Field | Value |
+| --- | --- |
+| Full Name | Not provided |
+| Project Name | Egyptian Gym & Nutrition Assistant (GYMBOT) |
+| GitHub Username | [Adhameissa](https://github.com/Adhameissa) |
+| Challenge Batch | June–July 2026 |
+| Training Program | Large Language Models (LLMs) Program |
+| Organization | [Edrak for Ai](https://edrak4ai.com/en) |
 
-## Run locally
+## 📖 Project Overview
 
-Use Python 3.10 or newer.
+GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian foods and practical training plans. Python calculates profile targets, meals, and workouts from the project CSV files. The chat retrieves matching food, exercise, training guide, and Gym Book passages. An optional Groq connection phrases answers using the retrieved context.
+
+## ✨ Features
+
+- Calculate daily calorie, protein, carbohydrate, fat, and fiber targets from a profile.
+- Build weekly training plans using split, intensity, frequency, and volume tables. Goals, experience, equipment, and sore areas influence the plan.
+- Generate Egyptian meal plans with dietary filters inferred from food names and descriptions.
+- Swap foods, shuffle a day or week, and download meal, shopping, and training CSVs.
+- Ask about foods, exercises, splits, intensity, the Gym Book, or the current plan. Split aliases such as PPL and Arnold resolve to their matching plans.
+- Keep chat history during the Streamlit session and show the sources used for answers.
+
+## 🛠️ Technologies Used
+
+- Python and Streamlit for the application
+- pandas for loading and processing the datasets
+- BM25 retrieval through `rank-bm25` for relevant source rows and passages
+- PyPDF2 for indexing the Gym Book
+- LangChain’s OpenAI-compatible client for optional Groq responses
+- python-dotenv for local configuration
+
+## ⚙️ Installation
+
+Use Python 3.10 or newer. Clone the repository and install the dependencies.
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/Adhameissa/Egyptian-Gymbot-with-RAG.git
+cd Egyptian-Gymbot-with-RAG
+python -m pip install -r requirements.txt
 ```
 
-Create a `.env` file in the project root:
+To enable Groq phrasing, create a `.env` file in the project root.
 
 ```dotenv
 GROQ_API_KEY=your_groq_api_key
-# Optional; defaults to llama-3.3-70b-versatile
 GROQ_MODEL=llama-3.3-70b-versatile
 ```
 
-Then run:
+The model setting is optional. Without a Groq key, the app still builds plans and shows matching data rows in Ask. Groq requests can include the current profile, plan, question, and retrieved passages as context.
+
+Start the app.
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-The app still builds plans when no Groq key is set; Ask then shows the closest data rows. Run the local checks with:
+## 🚀 Usage
+
+1. Open the local URL printed by Streamlit.
+2. Set your profile, training location, goal, experience, available days, food restrictions, and any sore areas in the sidebar.
+3. Select **Build my plan** and explore the **Meals** and **Training** tabs.
+4. Use **Ask** for questions such as “What are the calories in koshari?”, “Push pull leg plan”, or “What should I train on Day 2?”
+5. Use the shuffle, swap, and download controls to adjust or export the plan.
+
+## 📸 Demo
+
+The local demo is available after starting Streamlit. Try a bodyweight profile, build the plan, then ask “Arnold split” and “How should I warm up before lifting?” The answers show their source labels. Screenshots and a hosted video have not been included in this repository.
+
+## 📈 Results
+
+The current dataset indexes 265 foods, 487 exercises, training guides, recipes, and 187 Gym Book chunks. The local regression checks passed, including 10/10 scripted chat questions and 55 additional scenarios covering routing, profile limits, diet tags, and plan balance.
+
+Run the checks from the project root.
 
 ```bash
-py -3 test_engine.py
-py -3 test_fixes.py
-py -3 simulate_chat.py
-py -3 test_scenarios.py
+python test_engine.py
+python test_fixes.py
+python simulate_chat.py
+python test_scenarios.py
 ```
 
-`test_engine.py` checks targets, equipment, volume caps, diet tags, and search routing. `test_fixes.py` covers safety and chat regressions. `simulate_chat.py` prints representative conversations. `test_scenarios.py` exercises split aliases, profile constraints, source retrieval, and plan balance across 55 scenarios.
+`test_engine.py` checks targets, equipment, volume caps, diet tags, and search routing. `test_fixes.py` covers safety and chat regressions. `simulate_chat.py` prints sample conversations. `test_scenarios.py` covers split aliases, source retrieval, profile constraints, and plan balance.
 
-## Data
+## 🔮 Future Improvements
 
-CSV files in `data/` are the source of truth. `food.csv`, `food_extra.csv`, and `food_web.csv` supply servings and macros. `exercises.csv`, `exercises_extra.csv`, and `exercises_web.csv` supply muscles, equipment, difficulty, and instructions. `workout_splits.csv`, `workout_plan_days.csv`, `intensity_guidelines.csv`, `muscle_group_volume.csv`, and `training_frequency.csv` drive the weekly training plan. `recipes.csv` is searchable with foods. `Gym Book.pdf` is chunked for search.
+- Expand the reviewed bodyweight exercise catalog, especially for shoulder work.
+- Add ingredient-level allergen information and clearer data provenance for composite dishes.
+- Add screenshots or a short recorded walkthrough of the app.
 
-Diet tags are inferred from food names and descriptions. They are a filter, not an allergen guarantee.
+## 📚 About the Challenge
 
-## Egyptian meal planning approach
+This project was developed as part of the [Tips Hindawi](https://www.tipshindawi.com/) **Challenge (June–July) 2026**.
 
-The daily menu follows familiar meal combinations represented in the food catalog: breakfast choices such as ful, eggs, cheese, and baladi bread; lunch or dinner built from a main dish, rice/pasta/bread, and salad or vegetables; and a lighter dairy, fruit, or snack option. Portion sizes are adjusted against calorie, protein, fat, and fiber targets. The cultural structure is informed by research describing the place of bread, legumes, dairy, vegetables, and animal proteins in Egyptian diets, while the planner pairs staples with protein and vegetables rather than treating high staple intake as a health target. See the [WHO Eastern Mediterranean food habits paper](https://applications.emro.who.int/emhj/1006/10_6_2004_898_915.pdf), [urban Egyptian dietary pattern study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6964731/), and [OECD nutrition overview for Egypt](https://www.oecd.org/en/publications/policies-for-the-future-of-farming-and-food-in-egypt_cab0cefd-en/full-report/strengthening-food-security-and-nutrition-in-egypt_8c70f45d.html).
+Tips Hindawi is the internships department of [Edrak for Ai](https://edrak4ai.com/en). The challenge encourages participants to build real-world projects, apply practical skills, and showcase their work through GitHub. Visit [Tips Hindawi](https://www.tipshindawi.com/) for challenge and training information.
 
-The food catalog includes plain cooked legumes, chicken and tuna, whole grains, oats, fresh produce, and measured snack options. Added ingredient-level entries are attributed in the `source` column to [USDA FoodData Central](https://fdc.nal.usda.gov/api-guide/); composite Egyptian dishes remain estimates from the project dataset because recipes and oil quantities vary.
+## Data and Planning
 
-Workout prescriptions use the split tables, then scale sets, reps, and rest from the intensity guide for the person's level and goal. Weekly sets are kept inside `muscle_group_volume.csv` when the available exercises allow it. These are practical defaults, not a clinical prescription. The rationale draws on the [2026 ACSM resistance training review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/) and [WHO activity guidance](https://www.ncbi.nlm.nih.gov/sites/books/NBK566046/), which supports major-muscle strengthening on at least two days per week and recognizes home/bodyweight training options.
+CSV files in `data/` supply the planning data. `food.csv`, `food_extra.csv`, and `food_web.csv` contain servings and macros. `exercises.csv`, `exercises_extra.csv`, and `exercises_web.csv` contain muscles, equipment, difficulty, and instructions. The workout split, plan day, intensity, volume, and frequency CSVs drive training plans. `recipes.csv` is searchable with foods, and `Gym Book.pdf` is chunked for search.
 
-## Architecture
+The meal planner uses familiar combinations such as ful, eggs, cheese, and baladi bread for breakfast. Lunch and dinner pair a main dish with a staple and vegetables when the catalog permits. Portion sizes are adjusted against calorie, protein, fat, and fiber targets. The approach draws on the [WHO Eastern Mediterranean food habits paper](https://applications.emro.who.int/emhj/1006/10_6_2004_898_915.pdf), [urban Egyptian dietary pattern study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6964731/), and [OECD nutrition overview for Egypt](https://www.oecd.org/en/publications/policies-for-the-future-of-farming-and-food-in-egypt_cab0cefd-en/full-report/strengthening-food-security-and-nutrition-in-egypt_8c70f45d.html).
 
-- `app.py`: Streamlit profile, meal and training screens, and chat history
-- `src/engine.py`: profile targets, meal and workout generation, exact catalog lookups, BM25 retrieval, and Gym Book indexing
-- `src/smart.py`: chat intent routing, split aliases, injury-aware exercise filtering, and plan checks
-- `data/`: editable source datasets
+Ingredient-level entries are attributed in the `source` column to [USDA FoodData Central](https://fdc.nal.usda.gov/api-guide/). Composite Egyptian dishes remain estimates because recipes and oil quantities vary.
 
-## Notes
+Workout prescriptions scale sets, reps, and rest from the intensity guide. Weekly sets stay within the volume table when available exercises allow it. The rationale draws on the [2026 ACSM resistance training review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/) and [WHO activity guidance](https://www.ncbi.nlm.nih.gov/sites/books/NBK566046/).
 
-Nutrition values are estimates from the dataset. Plans are general fitness guidance and should be adjusted for allergies, medical conditions, and individual needs.
+## Project Structure
+
+- `app.py` contains the Streamlit profile, meal, training, and chat screens.
+- `src/engine.py` contains targets, meal and workout generation, catalog lookups, BM25 retrieval, and Gym Book indexing.
+- `src/smart.py` handles chat intent routing, split aliases, exercise filtering, and plan checks.
+- `data/` contains the editable CSV datasets and Gym Book PDF.
+
+Nutrition values are estimates. Diet tags cannot guarantee allergen safety. Plans provide general fitness guidance and should be adjusted for individual needs and medical conditions.
+
+## 📄 License
+
+This project is shared for educational and portfolio purposes.
