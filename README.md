@@ -6,7 +6,7 @@ This repository is my official submission for the **Tips Hindawi Challenge (June
 
 | Field | Value |
 | --- | --- |
-| Full Name | Not provided |
+| Full Name | Adham Mohamed Eissa |
 | Project Name | Egyptian Gym & Nutrition Assistant (GYMBOT) |
 | GitHub Username | [Adhameissa](https://github.com/Adhameissa) |
 | Challenge Batch | June–July 2026 |
