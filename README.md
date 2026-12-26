@@ -32,6 +32,9 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 - Route pain, allergy and crash-diet questions before retrieval. Unsupported questions receive a data-not-found response.
 - Use optional multilingual embeddings with BM25 rank fusion for general retrieval, and optional Groq extraction for nutrition questions.
 - Request food suggestions by meal, protein or dietary preference. Follow up with “more” or “vegetarian ones” to refine the current suggestions.
+- Use the optional Groq tool-calling agent for multi-part questions and requests
+  that local catalog handlers cannot resolve. Direct matches and follow-ups
+  retain the local answers and calculations.
 - Order compound movements before isolation and core work. View weekly sets by day, exercise patterns, rest and effort in Training.
 
 ## 🛠️ Technologies Used
@@ -147,6 +150,7 @@ python test_production_plans.py
 python test_training_distribution.py
 python test_understanding.py
 python test_recommendations.py
+python test_agent.py
 python test_llm_intent.py
 python evaluate_retrieval.py
 python evaluate_retrieval.py --expanded

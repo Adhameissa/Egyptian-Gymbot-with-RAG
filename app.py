@@ -4,6 +4,7 @@ import streamlit as st
 from dotenv import load_dotenv
 from src.engine import DIET, GYM_DEFAULT, Engine
 from src.smart import SmartEngine as Engine
+from src.agent import agent_reply
 
 load_dotenv()
 st.set_page_config(page_title="GymBot Egypt", page_icon="💪", layout="wide")
@@ -180,7 +181,7 @@ if view == "💬 Ask":
         with st.chat_message("user"):
             st.write(question)
         with st.spinner("Looking through the data..."):
-            text, hits, suggestion_state = engine.answer_with_context(
+            text, hits, suggestion_state = agent_reply(engine, st.session_state.messages,
                 question, p, st.session_state.week, st.session_state.training,
                 st.session_state.get("suggestion_state"))
             st.session_state.suggestion_state = suggestion_state
