@@ -29,12 +29,12 @@ PLAN_Q = re.compile(r"plan|routine|split|program|intens\w*|\bdays?\b|جدول|خ
 BOOK_Q = re.compile(r"gym book|\bbook\b|progressive overload|warm.?up|cool.?down|breath\w*|technique|\bform\b|spotter|deload|weight training|lifting", re.I)
 SPLIT_ALIASES = [
     ("Push Pull Legs", ("push pull legs", "push pull leg", "push-pull-legs", "push-pull-leg", "push/pull/legs", "push pull and legs", "ppl", "pushpulllegs")),
-    ("Upper Lower", ("upper lower", "upper/lower", "upper-lower")),
     ("Upper Lower 2", ("upper lower 2", "upper lower three", "upper lower 3x")),
+    ("Upper Lower", ("upper lower", "upper/lower", "upper-lower")),
     ("Arnold Split", ("arnold split",)),
     ("Bro Split", ("bro split",)),
-    ("Full Body", ("full body", "fullbody")),
     ("Full Body 2", ("full body 2", "full body four")),
+    ("Full Body", ("full body", "fullbody")),
     ("PHUL", ("phul",)),
     ("PHAT", ("phat",)),
     ("5 Day Split", ("5 day split", "five day split")),
@@ -665,6 +665,8 @@ class Engine:
 
     def _parse_training_ask(self, query):
         text = self._normalize_question(query)
+        for word, number in (("two", 2), ("three", 3), ("four", 4), ("five", 5), ("six", 6)):
+            text = re.sub(rf"\b{word}(?=\s*[- ]?\s*days?\b)", str(number), text)
         foodish = bool(FOOD_Q.search(text))
         split = self._match_alias(text, SPLIT_ALIASES)
         intensity = self._match_alias(text, INTENSITY_ALIASES)
@@ -741,8 +743,8 @@ class Engine:
             if not day["rows"]:
                 lines.append("- No exercise matches this equipment and level.")
             for row in day["rows"]:
-                    effort = f", {row['Effort']}" if row.get('Effort') else ""
-                    lines.append(f"- {row['Exercise']} ({row['Muscle']}, {row['Equipment']}): {row['Sets']} × {row['Reps']}, rest {row['Rest s']}s{effort}")
+                effort = f", {row['Effort']}" if row.get('Effort') else ""
+                lines.append(f"- {row['Exercise']} ({row['Muscle']}, {row['Equipment']}): {row['Sets']} × {row['Reps']}, rest {row['Rest s']}s{effort}")
             lines.append("")
         return "\n".join(lines).strip()
 

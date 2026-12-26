@@ -12,6 +12,8 @@ def normalize(text):
 
 ALIASES = {
     'egg': ('boiled eggs', 'eggs', 'egg', 'بيض', 'البيض'),
+    'eggs with tomatoes': ('egg with tomato', 'eggs with tomato', 'egg with tomatoes',
+                           'eggs with tomatoes', 'بيض بالطماطم'),
     'ful medames': ('ful medames', 'foul medames', 'ful', 'foul', 'فول مدمس', 'الفول', 'فول'),
     'koshari': ('koshari', 'kushari', 'الكشري', 'كشري'),
     'molokhia': ('molokhia', 'الملوخية', 'ملوخية'),
@@ -35,6 +37,7 @@ NUTRIENTS = {'protein': ('protein', 'بروتين', 'بروتينات', 'الب�
              'carbs': ('carbs', 'carbohydrates', 'كربوهيدرات'), 'fat': ('fat', 'دهون', 'الدهون'),
              'fiber': ('fiber', 'fibre', 'الياف', 'الالياف')}
 PREFERRED = {'egg': 'boiled eggs', 'ful medames': 'ful medames', 'koshari': 'koshari',
+             'eggs with tomatoes': 'scrambled eggs with tomatoes',
              'molokhia': 'molokhia with rice', 'taameya': 'taameya (falafel)',
              'apple': 'apple', 'banana': 'banana', 'shakshuka': 'shakshouka',
              'white rice': 'plain boiled rice', 'red pasta': 'red pasta (macarona bel salsa)',

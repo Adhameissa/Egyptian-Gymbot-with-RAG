@@ -66,6 +66,14 @@ def main():
                 messages = page.locator('[data-testid="stChatMessage"]')
                 cases = [('what is red pasta', 'Red Pasta'), ('what is sogo', 'Sogo'),
                          ('fish', 'Grilled Fish'), ('bannana', 'Banana'),
+                         ('egg', 'Scrambled Eggs with Tomatoes'),
+                         ('scrambled egg', 'Scrambled Eggs with Tomatoes'),
+                         ('egg with tomato', 'Scrambled Eggs with Tomatoes'),
+                         ('what is white rice', 'Plain Boiled Rice'), ('koshari', 'Koshari'),
+                         ('what is intensity', 'Training intensity'),
+                         ('high intensity', 'High Intensity'), ('leg extension', 'Leg Extensions'),
+                         ('bench press', 'Dumbbell Bench Press'),
+                         ('dumbbell bench press', 'Dumbbell Bench Press'),
                          ('what is koshari', 'Koshari'), ('calories in fish', 'Please specify'),
                          ('who is messi', "couldn't find"), ('what is bachamel', 'Béchamel'),
                          ('what is egg', 'Boiled Eggs'), ('What should I train on Day 2?', 'Day 2')]

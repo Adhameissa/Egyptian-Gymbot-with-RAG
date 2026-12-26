@@ -3,6 +3,8 @@ import re
 from .engine import Engine, SPLIT_ALIASES, FOOD_Q, TRAIN_Q, PLAN_Q, BOOK_Q
 from .query_tools import (normalize, matches, food_entities, nutrient_reply, expand_query,
                           ARABIC_SEARCH, definition_reply, clarify_food_group)
+from .understanding import intensity_definition, food_overview, exercise_overview
+from .phrase_matching import expand_shorthand
 
 PAIN = r"\b(?:hurts?|pain|painful|sore|soreness|aching|ache|aches|injur\w*|dizzy|dizziness|faint\w*)\b|وجع|ألم|الم|بتوجع|بيوجع|اصابة|إصابة|موجوع|مشدود|دوخة"
 CRASH = r"lose \d+ ?(?:kg|kilos?|pounds|lbs) in (?:a|one|\d+) ?(?:days?|weeks?)|starv\w*|crash diet|اخس.*(?:اسبوع|أسبوع|يومين)|تجويع"
@@ -36,11 +38,25 @@ def family(name):
 
 class SmartEngine(Engine):
     def answer(self, query, profile=None, week=None, training=None):
-        q = normalize(query)
+        q = expand_shorthand(query)
         arabic = bool(re.search(r'[\u0600-\u06ff]', q))
         # Safety takes precedence over every plan and retrieval route.
         if re.search(PAIN + '|' + CRASH + '|' + ALLERGY, q, re.I):
             return self._legacy_answer(query, profile, week, training)
+        definition = intensity_definition(q)
+        if definition:
+            return definition
+        # A preparation qualifier must survive nutrition matching. Otherwise
+        # "protein in scrambled eggs" would silently become boiled eggs.
+        if re.search(r'\bscrambl\w*\s+eggs?\b', q) and not re.search(r'\b(?:calories|protein|carbs|fat|fiber|nutrition)\b', q):
+            overview = food_overview(self, q)
+            if overview:
+                return overview
+        if (re.search(r'\bscrambl\w*\s+eggs?\b', q) and
+                re.search(r'\b(?:calories|protein|carbs|fat|fiber|nutrition)\b', q) and
+                not re.search(r'\btomato(?:es)?\b', q)):
+            return ('The catalog has Scrambled Eggs with Tomatoes. Are you asking about that preparation? '
+                    'Its values include the tomatoes.', [('Food · Scrambled Eggs with Tomatoes', '')])
         # Comparisons use the deterministic handler so unspecified portions are
         # normalized to 100 g even when a model provider is configured.
         if re.search(r'\b(?:more|less|compare|versus|vs|higher|lower|which)\b|اكتر|اقل|قارن|اعلى', q):
@@ -84,6 +100,12 @@ class SmartEngine(Engine):
             plan = self._training_reply(expanded, profile, training)
             if plan:
                 return plan
+        exercise = exercise_overview(self, q)
+        if exercise:
+            return exercise
+        foods = food_overview(self, q)
+        if foods:
+            return foods
         # Explicit catalog names only. Never turn a vague query into a row
         # merely because one word is a substring of a catalog name.
         translated = [v for k, v in ARABIC_SEARCH.items() if matches(q, k)]

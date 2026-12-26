@@ -27,6 +27,8 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 - Keep chat history during the Streamlit session and show the sources used for answers.
 - Answer explicit nutrient quantities and food comparisons in Python, with comparable per-100-g values when portions are unspecified.
 - Look up food definitions and bare catalog names, with common spellings in `data/food_glossary.csv`. A small spelling correction handles clear single-word matches. Broad food categories prompt for a specific preparation.
+- Match incomplete food and exercise names, plurals and common misspellings. Short queries can show several catalog options, with preparation-specific values. Ask for a specific version to see details.
+- Explain training terms such as intensity and interpret day counts written as words or digits.
 - Route pain, allergy and crash-diet questions before retrieval. Unsupported questions receive a data-not-found response.
 - Use optional multilingual embeddings with BM25 rank fusion for general retrieval, and optional structured LangChain extraction for nutrition questions.
 - Order compound movements before isolation and core work. View weekly sets by day, exercise patterns, rest and effort in Training.
@@ -136,6 +138,7 @@ python test_scenarios.py
 python test_reported_cases.py
 python test_production_plans.py
 python test_training_distribution.py
+python test_understanding.py
 python test_llm_intent.py
 python evaluate_retrieval.py
 python evaluate_retrieval.py --expanded
