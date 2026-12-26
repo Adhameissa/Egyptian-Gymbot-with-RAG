@@ -26,6 +26,7 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 - Ask about foods, exercises, splits, intensity, the Gym Book, or the current plan. Split aliases such as PPL and Arnold resolve to their matching plans.
 - Keep chat history during the Streamlit session and show the sources used for answers.
 - Answer explicit nutrient quantities and food comparisons in Python, with comparable per-100-g values when portions are unspecified.
+- Look up food definitions and bare catalog names, with common spellings in `data/food_glossary.csv`.
 - Route pain, allergy and crash-diet questions before retrieval. Unsupported questions receive a data-not-found response.
 - Use optional multilingual embeddings with BM25 rank fusion for general retrieval, and optional structured LangChain extraction for nutrition questions.
 - Order compound movements before isolation and core work.
@@ -108,7 +109,7 @@ The following screenshots were captured from the running Streamlit app using the
 
 ## 📈 Results
 
-The catalog includes foods, exercises, training guides, recipes, and Gym Book chunks. The local regression checks include 10 scripted chat questions, 55 scenarios and 10 reported-behavior cases.
+The catalog includes foods, exercises, training guides, recipes, and Gym Book chunks. The local regression checks include 10 scripted chat questions, 55 scenarios and 16 reported-behavior cases.
 
 ### Retrieval evaluation
 

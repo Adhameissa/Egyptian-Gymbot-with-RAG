@@ -1,7 +1,8 @@
 """Intent routing for chat, plus safety and balance rules for workouts."""
 import re
 from .engine import Engine, SPLIT_ALIASES, FOOD_Q, TRAIN_Q, PLAN_Q, BOOK_Q
-from .query_tools import normalize, matches, food_entities, nutrient_reply, expand_query, ARABIC_SEARCH
+from .query_tools import (normalize, matches, food_entities, nutrient_reply, expand_query,
+                          ARABIC_SEARCH, definition_reply)
 
 PAIN = r"\b(?:hurts?|pain|painful|sore|soreness|aching|ache|aches|injur\w*|dizzy|dizziness|faint\w*)\b|وجع|ألم|الم|بتوجع|بيوجع|اصابة|إصابة|موجوع|مشدود|دوخة"
 CRASH = r"lose \d+ ?(?:kg|kilos?|pounds|lbs) in (?:a|one|\d+) ?(?:days?|weeks?)|starv\w*|crash diet|اخس.*(?:اسبوع|أسبوع|يومين)|تجويع"
@@ -171,6 +172,11 @@ class SmartEngine(Engine):
         exercises += [n for n in self.ex.exercise_name if normalize(n) in {normalize(t) for t in translated}]
         if exercises:
             return self._exact_exercise(max(exercises, key=len))
+        definition = definition_reply(q, self.food, self.food_glossary)
+        if isinstance(definition, tuple):
+            return definition
+        if isinstance(definition, str):
+            return self._exact_food(definition)
         entities = food_entities(q, self.food)
         if entities and re.search(r'\b(?:about|recipe|cook|make|food|eat|healthy)\b|اعمل|طريقه|وصفه', q):
             return self._exact_food(entities[0][2])

@@ -31,6 +31,34 @@ NUTRIENTS = {'protein': ('protein', 'بروتين', 'بروتينات', 'الب�
              'calories': ('calorie', 'calories', 'kcal', 'سعرات', 'السعرات', 'سعره', 'سعرة', 'حراري'),
              'carbs': ('carbs', 'carbohydrates', 'كربوهيدرات'), 'fat': ('fat', 'دهون', 'الدهون'),
              'fiber': ('fiber', 'fibre', 'الياف', 'الالياف')}
+PREFERRED = {'egg': 'boiled eggs', 'ful medames': 'ful medames', 'koshari': 'koshari',
+             'molokhia': 'molokhia with rice', 'taameya': 'taameya (falafel)',
+             'apple': 'apple', 'banana': 'banana', 'shakshuka': 'shakshouka',
+             'white rice': 'plain boiled rice'}
+
+
+def definition_term(query):
+    """Extract a whole definition subject, keeping unrelated questions out."""
+    q = normalize(query).strip().rstrip('?.!؟').strip()
+    match = re.fullmatch(r"(?:what(?: is|'s|s)|define|describe|tell me about|يعني ايه|ايه هو|ايه هي|ما هو|ما هي)\s+(?:the\s+|an?\s+)?(.+)", q)
+    return match[1].strip() if match else q
+
+
+def definition_reply(query, food, glossary):
+    term = definition_term(query)
+    for row in glossary.to_dict('records'):
+        aliases = {normalize(a.strip()) for a in str(row['aliases']).split('|')}
+        if term == normalize(row['term']) or term in aliases:
+            return (f"**{row['term']}** · {row['definition']}\nIn this catalog it appears in dishes such as {row['related_dishes']}. "
+                    'This glossary entry has no standalone nutrition values.',
+                    [(f"Project glossary · {row['term']}", row['source'])])
+    lookup = {normalize(n): n for n in food.food_name}
+    if term in lookup:
+        return lookup[term]
+    for key, aliases in ALIASES.items():
+        if term in {normalize(a) for a in aliases}:
+            return lookup.get(PREFERRED.get(key, key))
+    return None
 
 
 def matches(text, phrase):
@@ -78,11 +106,8 @@ def food_entities(query, food):
             m = matches(q, n)
             if m:
                 candidates.append((m.start(), m.end(), n, 0))
-    preferred = {'egg': 'boiled eggs', 'ful medames': 'ful medames', 'koshari': 'koshari',
-                 'molokhia': 'molokhia with rice', 'taameya': 'taameya (falafel)',
-                 'apple': 'apple', 'banana': 'banana', 'shakshuka': 'shakshouka'}
     for key, aliases in ALIASES.items():
-        target = lookup.get(preferred.get(key, key))
+        target = lookup.get(PREFERRED.get(key, key))
         if not target:
             continue
         for alias in aliases:

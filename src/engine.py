@@ -112,6 +112,7 @@ class Engine:
         self.intensity = self._csv("intensity_guidelines.csv")
         self.volume = self._csv("muscle_group_volume.csv")
         self.frequency = self._csv("training_frequency.csv")
+        self.food_glossary = self._csv("food_glossary.csv")
         self._names_by_len = sorted(ex.exercise_name.tolist(), key=len, reverse=True)
 
         self.food_docs = self._food_docs()

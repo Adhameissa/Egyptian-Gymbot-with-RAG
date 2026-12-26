@@ -1,7 +1,7 @@
 # Retrieval evaluation
 
 The pilot has 40 retrieval questions, 20 English and 20 Egyptian Arabic, plus
-10 separate behavior cases. Each retrieval row names acceptable source labels.
+16 separate behavior cases. Each retrieval row names acceptable source labels.
 Several book questions accept multiple relevant pages. The behavior cases check
 answers and safety routing rather than retrieval rank.
 
