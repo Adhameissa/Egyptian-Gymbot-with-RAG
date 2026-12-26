@@ -65,6 +65,12 @@ def main():
                 page.get_by_text('💬 Ask', exact=True).click()
                 messages = page.locator('[data-testid="stChatMessage"]')
                 cases = [('what is red pasta', 'Red Pasta'), ('what is sogo', 'Sogo'),
+                         ('i want a dessert', 'Dessert Options'),
+                         ('dessert', 'Dessert Options'),
+                         ('i hant a high protien', 'High-Protein Food Options'),
+                         ('high protein food breackfast', 'High-Protein Breakfast Options'),
+                         ('more', 'High-Protein Breakfast Options'),
+                         ('vegetarian ones', 'High-Protein Breakfast Options'),
                          ('fish', 'Grilled Fish'), ('bannana', 'Banana'),
                          ('egg', 'Scrambled Eggs with Tomatoes'),
                          ('scrambled egg', 'Scrambled Eggs with Tomatoes'),

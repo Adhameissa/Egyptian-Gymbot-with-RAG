@@ -893,11 +893,7 @@ class Engine:
                 return fallback, hits
             return "A Groq API key is needed for a written answer. Your plan is still on the Meals and Training tabs.", []
         try:
-            from langchain_openai import ChatOpenAI
-            llm = ChatOpenAI(
-                api_key=os.getenv("GROQ_API_KEY"), base_url="https://api.groq.com/openai/v1",
-                model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), temperature=0,
-            )
+            from .groq_client import complete
             system = (
                 "Answer only from the context and the user's saved plan. Cite [source] when you use a source. "
                 "If the context does not contain the answer, say it is not in the data. "
@@ -907,7 +903,7 @@ class Engine:
                 + (f"\nSaved plan:\n{brief}\n" if brief else "")
                 + "\nContext:\n" + context
             )
-            return llm.invoke([("system", system), ("human", query)]).content, hits
+            return complete([("system", system), ("user", query)]), hits
         except Exception as exc:
-            print(exc)
+            print("Groq request failed:", type(exc).__name__)
             return fallback or "The model request failed. The closest table rows could not be shown.", hits

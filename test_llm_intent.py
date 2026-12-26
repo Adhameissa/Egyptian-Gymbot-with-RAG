@@ -17,10 +17,10 @@ class IntentTests(unittest.TestCase):
     def test_no_key(self):
         self.assertIsNone(extract_food_intent('protein in two eggs', self.food))
 
-    @patch('langchain_openai.ChatOpenAI')
+    @patch('src.groq_client.complete')
     @patch.dict(os.environ, {'GROQ_API_KEY': 'test-only'})
     def test_validated_egg_count(self, client):
-        client.return_value.with_structured_output.return_value.invoke.return_value = FoodIntent(
+        client.return_value = FoodIntent(
             intent='nutrition', nutrient='protein',
             portions=[Portion(food='Boiled Eggs', quantity=2, unit='egg')])
         intent = extract_food_intent('protein in two eggs', self.food)
@@ -29,10 +29,10 @@ class IntentTests(unittest.TestCase):
         self.assertIn('12.6', answer)
         self.assertEqual(sources[0][0], 'Food · Boiled Eggs')
 
-    @patch('langchain_openai.ChatOpenAI')
+    @patch('src.groq_client.complete')
     @patch.dict(os.environ, {'GROQ_API_KEY': 'test-only'})
     def test_reject_invented_food_or_nutrient(self, client):
-        invoke = client.return_value.with_structured_output.return_value.invoke
+        invoke = client
         invoke.return_value = FoodIntent(intent='nutrition', nutrient='protein',
                                          portions=[Portion(food='Shakshuka', quantity=2)])
         self.assertIsNone(extract_food_intent('protein in two eggs', self.food))

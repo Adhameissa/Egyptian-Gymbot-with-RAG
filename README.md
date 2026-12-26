@@ -30,7 +30,8 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 - Match incomplete food and exercise names, plurals and common misspellings. Short queries can show several catalog options, with preparation-specific values. Ask for a specific version to see details.
 - Explain training terms such as intensity and interpret day counts written as words or digits.
 - Route pain, allergy and crash-diet questions before retrieval. Unsupported questions receive a data-not-found response.
-- Use optional multilingual embeddings with BM25 rank fusion for general retrieval, and optional structured LangChain extraction for nutrition questions.
+- Use optional multilingual embeddings with BM25 rank fusion for general retrieval, and optional Groq extraction for nutrition questions.
+- Request food suggestions by meal, protein or dietary preference. Follow up with “more” or “vegetarian ones” to refine the current suggestions.
 - Order compound movements before isolation and core work. View weekly sets by day, exercise patterns, rest and effort in Training.
 
 ## 🛠️ Technologies Used
@@ -70,14 +71,20 @@ consider a system-managed paging file with sufficient free disk space.
 
 The default `GYMBOT_RETRIEVAL=auto` uses the cached model when available and falls back to BM25 when it is unavailable. Set `GYMBOT_RETRIEVAL=bm25` to force lexical retrieval. The first hybrid query builds the local document embeddings and can take longer.
 
-To enable Groq phrasing, create a `.env` file in the project root.
+To enable Groq, create a `.env` file in the project root.
 
 ```dotenv
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=llama-3.3-70b-versatile
 ```
 
-The model setting is optional. Without a Groq key, the app still builds plans and shows matching data rows in Ask. Groq requests can include the current profile, plan, question, and retrieved passages as context.
+The model setting is optional. The default Groq adapter uses the OpenAI-compatible
+SDK to avoid loading local ML frameworks. Set `GYMBOT_LLM_BACKEND=langchain`
+to use the optional LangChain adapter. Without a key, local answers and plans
+remain available. Groq requests can include the current profile, plan, question,
+and retrieved passages as context. Use **Ask → Groq connection** to check the
+configured provider, or run `python test_groq_live.py` for a live text and
+structured-output check.
 
 Start the app.
 
@@ -139,6 +146,7 @@ python test_reported_cases.py
 python test_production_plans.py
 python test_training_distribution.py
 python test_understanding.py
+python test_recommendations.py
 python test_llm_intent.py
 python evaluate_retrieval.py
 python evaluate_retrieval.py --expanded

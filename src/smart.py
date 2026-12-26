@@ -5,6 +5,8 @@ from .query_tools import (normalize, matches, food_entities, nutrient_reply, exp
                           ARABIC_SEARCH, definition_reply, clarify_food_group)
 from .understanding import intensity_definition, food_overview, exercise_overview
 from .phrase_matching import expand_shorthand
+from .food_recommendations import (local_intent, recommend, model_intent,
+                                   followup_intent)
 
 PAIN = r"\b(?:hurts?|pain|painful|sore|soreness|aching|ache|aches|injur\w*|dizzy|dizziness|faint\w*)\b|وجع|ألم|الم|بتوجع|بيوجع|اصابة|إصابة|موجوع|مشدود|دوخة"
 CRASH = r"lose \d+ ?(?:kg|kilos?|pounds|lbs) in (?:a|one|\d+) ?(?:days?|weeks?)|starv\w*|crash diet|اخس.*(?:اسبوع|أسبوع|يومين)|تجويع"
@@ -37,12 +39,32 @@ def family(name):
 
 
 class SmartEngine(Engine):
+    def answer_with_context(self, query, profile=None, week=None, training=None, previous=None):
+        followup = followup_intent(query, previous)
+        if followup:
+            answer, sources = recommend(self, followup, profile)
+            intent = followup
+        else:
+            intent = local_intent(query)
+            answer, sources = self.answer(query, profile, week, training)
+        if intent and sources and answer.startswith('**') and 'Options**' in answer.splitlines()[0]:
+            shown = list(dict.fromkeys((previous or {}).get('shown', []) if followup else []))
+            shown += [s.removeprefix('Food · ') for s, _ in sources]
+            intent = dict(intent, shown=list(dict.fromkeys(shown)))
+            intent.pop('exclude', None)
+            return answer, sources, intent
+        return answer, sources, None
+
     def answer(self, query, profile=None, week=None, training=None):
         q = expand_shorthand(query)
         arabic = bool(re.search(r'[\u0600-\u06ff]', q))
         # Safety takes precedence over every plan and retrieval route.
         if re.search(PAIN + '|' + CRASH + '|' + ALLERGY, q, re.I):
             return self._legacy_answer(query, profile, week, training)
+        if not re.search(MEAL_PLAN, q):
+            suggestion = local_intent(q)
+            if suggestion:
+                return recommend(self, suggestion, profile)
         definition = intensity_definition(q)
         if definition:
             return definition
@@ -121,6 +143,9 @@ class SmartEngine(Engine):
         entities = food_entities(q, self.food)
         if entities and re.search(r'\b(?:about|recipe|cook|make|food|eat|healthy)\b|اعمل|طريقه|وصفه', q):
             return self._exact_food(entities[0][2])
+        suggestion = model_intent(query)
+        if suggestion:
+            return recommend(self, suggestion, profile)
         # The general retrieval path is limited to recognizable fitness topics.
         if not re.search(r'\b(?:gym|training|exercise|workout|lifting|warm.?up|cool.?down|overload|technique|form|recovery|nutrition|food|meal|protein|calories|muscle|book)\b|تمرين|عضلات|اكل|غذاء|تسخين', q):
             return ("مش لاقي إجابة للسؤال ده في بيانات المشروع." if arabic else "I couldn't find an answer to that in the project data."), []

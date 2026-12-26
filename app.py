@@ -162,6 +162,13 @@ if view == "🏋️ Training":
 
 if view == "💬 Ask":
     st.caption("Answers use your current plan plus matching rows from the food, exercise, and Gym Book data.")
+    from src.groq_client import configured, connection_check
+    with st.expander("Groq connection"):
+        st.caption("Groq is configured." if configured() else "Groq is not configured. Local answers remain available.")
+        if st.button("Check Groq connection", disabled=not configured()):
+            with st.spinner("Checking Groq..."):
+                ok, message = connection_check()
+            (st.success if ok else st.error)(message)
     st.session_state.setdefault("messages", [])
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
@@ -173,7 +180,10 @@ if view == "💬 Ask":
         with st.chat_message("user"):
             st.write(question)
         with st.spinner("Looking through the data..."):
-            text, hits = engine.answer(question, p, st.session_state.week, st.session_state.training)
+            text, hits, suggestion_state = engine.answer_with_context(
+                question, p, st.session_state.week, st.session_state.training,
+                st.session_state.get("suggestion_state"))
+            st.session_state.suggestion_state = suggestion_state
         sources = list(dict.fromkeys(source for source, _ in hits))
         with st.chat_message("assistant"):
             st.markdown(text)
@@ -185,4 +195,5 @@ if view == "💬 Ask":
         st.session_state.messages.append({"role": "assistant", "content": text, "sources": sources})
     if st.session_state.messages and st.button("Clear chat"):
         st.session_state.messages = []
+        st.session_state.pop("suggestion_state", None)
         st.rerun()

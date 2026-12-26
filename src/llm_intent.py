@@ -32,19 +32,14 @@ def extract_food_intent(query, food):
     if not allowed:
         return None
     try:
-        from langchain_openai import ChatOpenAI
-        llm = ChatOpenAI(api_key=os.environ['GROQ_API_KEY'],
-                         base_url='https://api.groq.com/openai/v1',
-                         model=os.getenv('GROQ_MODEL', 'llama-3.3-70b-versatile'),
-                         temperature=0)
-        extractor = llm.with_structured_output(FoodIntent, method='function_calling')
-        result = extractor.invoke([
+        from .groq_client import complete
+        result = complete([
             ('system', 'Extract the food nutrition intent and explicitly stated portions. '
              'Use only these exact food names: ' + ', '.join(sorted(allowed)) +
              '. Use serving when no amount is stated. Use egg only for a count of eggs. '
              'Return other if the question is not about nutrition or comparison.'),
             ('human', query),
-        ])
+        ], schema=FoodIntent)
     except Exception:
         # The local parser remains available if the provider is unavailable.
         return None
