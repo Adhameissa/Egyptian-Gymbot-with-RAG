@@ -15,3 +15,8 @@ language,query,expected_text
 "en","who is messi","couldn't find"
 "en","what is egg","Boiled Eggs"
 "ar","يعني ايه بشاميل","Béchamel"
+"en","what is red pasta","Red Pasta"
+"en","red pasta","Red Pasta"
+"en","what is sogo","Sogo"
+"en","fish","Grilled Fish"
+"en","bannana","Banana"

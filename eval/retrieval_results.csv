@@ -35,7 +35,7 @@ id,language,category,query,expected_sources,mode,hit_at_5,first_relevant_rank,to
 17,en,retrieval,How do I perform a bodyweight squat?,Exercise · Bodyweight Squat,hybrid,1,1,Exercise · Bodyweight Squat|Exercise · Freehand Jump Squat|Gym Book p.6|Exercise · Weighted Jump Squat|Exercise · Chair Squat
 18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,bm25,0,0,
 18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,hybrid,0,0,Gym Book p.141|Gym Book p.30|Gym Book p.144|Gym Book p.35|Gym Book p.21
-19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,bm25,1,1,Exercise · Barbell Bench Press|Gym Book p.147|Gym Book p.145|Exercise · Decline Bench Press|Plan day · Chest and Arms
+19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,bm25,1,1,Exercise · Barbell Bench Press|Gym Book p.145|Gym Book p.147|Exercise · Decline Bench Press|Plan day · Chest and Arms
 19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,hybrid,1,3,Gym Book p.147|Gym Book p.145|Exercise · Barbell Bench Press|Exercise · Decline Bench Press|Gym Book p.148
 20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,bm25,0,0,
 20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,hybrid,0,0,Gym Book p.35|Gym Book p.13|Gym Book p.34|Gym Book p.84|Gym Book p.45
@@ -51,7 +51,7 @@ id,language,category,query,expected_sources,mode,hit_at_5,first_relevant_rank,to
 25,en,retrieval,Explain Romanian deadlift technique,Exercise · Romanian Deadlift,hybrid,1,1,Exercise · Romanian Deadlift|Exercise · Deadlift|Exercise · Leverage Deadlift|Plan day · Full Body A|Gym Book p.139
 26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,bm25,0,0,
 26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,hybrid,0,0,Gym Book p.35|Gym Book p.13|Gym Book p.45|Gym Book p.111|Gym Book p.109
-27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,bm25,1,1,Exercise · Lateral Raises|Plan day · Shoulders|Plan day · Back and Shoulders|Plan day · Shoulder Day|Volume · Shoulders
+27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,bm25,1,1,Exercise · Lateral Raises|Plan day · Shoulders|Plan day · Back and Shoulders|Plan day · Shoulder Day|Gym Book p.102
 27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,hybrid,1,1,Exercise · Lateral Raises|Exercise · Calf Raises|Exercise · Front Raises|Exercise · Dumbbell Step Ups|Plan day · Shoulders
 28,ar,retrieval,ازاي اعمل الرفرفة الجانبية؟,Exercise · Lateral Raises,bm25,0,0,
 28,ar,retrieval,ازاي اعمل الرفرفة الجانبية؟,Exercise · Lateral Raises,hybrid,0,0,Exercise · Wide-Grip Pulldown Behind The Neck|Exercise · See-Saw Press (Alternating Side Press)|Exercise · Bent Over Low-Pulley Side Lateral|Exercise · V-Bar Pulldown|Exercise · Barbell Side Bend
@@ -64,13 +64,13 @@ id,language,category,query,expected_sources,mode,hit_at_5,first_relevant_rank,to
 32,ar,retrieval,اشرح تقسيمة بوش بول ليجز,Split · Push Pull Legs,bm25,0,0,
 32,ar,retrieval,اشرح تقسيمة بوش بول ليجز,Split · Push Pull Legs,hybrid,0,0,Exercise · Jefferson Squats|Food · Brown Rice|Split · PHUL|Food · Plain Boiled Rice|Gym Book p.13
 33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,bm25,1,1,Intensity · High Intensity|Gym Book p.33|Gym Book p.33|Intensity · Moderate Intensity|Intensity · Low Intensity
-33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,hybrid,1,1,Intensity · High Intensity|Intensity · Moderate Intensity|Intensity · Very High Intensity|Gym Book p.31|Intensity · HIIT Style
+33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,hybrid,1,1,Intensity · High Intensity|Intensity · Moderate Intensity|Gym Book p.31|Intensity · Low Intensity|Intensity · HIIT Style
 34,ar,retrieval,ايه عدد العدات والراحة في الشدة العالية؟,Intensity · High Intensity,bm25,0,0,
 34,ar,retrieval,ايه عدد العدات والراحة في الشدة العالية؟,Intensity · High Intensity,hybrid,0,0,Gym Book p.47|Gym Book p.32|Gym Book p.31|Gym Book p.57|Gym Book p.37
-35,en,retrieval,What is weekly chest volume?,Volume · Chest,bm25,1,2,Split · Push Pull Legs|Volume · Chest|Split · Full Body 2|Split · Arnold Split|Split · 5 Day Split
-35,en,retrieval,What is weekly chest volume?,Volume · Chest,hybrid,1,1,Volume · Chest|Volume · Arms|Volume · Shoulders|Volume · Core|Volume · Legs
+35,en,retrieval,What is weekly chest volume?,Volume · Chest,bm25,1,2,Split · Push Pull Legs|Volume · Chest|Split · 5 Day Split|Split · Arnold Split|Frequency · 6 Days
+35,en,retrieval,What is weekly chest volume?,Volume · Chest,hybrid,1,1,Volume · Chest|Volume · Arms|Volume · Back|Volume · Core|Volume · Shoulders
 36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,bm25,0,0,
-36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,hybrid,0,0,Volume · Arms|Volume · Back|Volume · Legs|Volume · Core|Gym Book p.125
+36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,hybrid,1,5,Volume · Arms|Volume · Back|Volume · Core|Volume · Legs|Volume · Chest
 37,en,retrieval,What does the Gym Book say about warming up?,Gym Book p.32|Gym Book p.34|Gym Book p.36,bm25,0,0,Gym Book p.31|Gym Book p.39|Gym Book p.8|Gym Book p.12|Gym Book p.18
 37,en,retrieval,What does the Gym Book say about warming up?,Gym Book p.32|Gym Book p.34|Gym Book p.36,hybrid,0,0,Gym Book p.38|Gym Book p.31|Gym Book p.41|Gym Book p.39|Gym Book p.64
 38,ar,retrieval,الكتاب بيقول ايه عن التسخين قبل التمرين؟,Gym Book p.32|Gym Book p.34|Gym Book p.36,bm25,0,0,
@@ -78,4 +78,4 @@ id,language,category,query,expected_sources,mode,hit_at_5,first_relevant_rank,to
 39,en,retrieval,What is progressive overload in the Gym Book?,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,bm25,1,1,Gym Book p.27|Gym Book p.22|Gym Book p.31|Gym Book p.21|Gym Book p.23
 39,en,retrieval,What is progressive overload in the Gym Book?,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,hybrid,1,1,Gym Book p.27|Gym Book p.96|Gym Book p.22|Gym Book p.116|Gym Book p.31
 40,ar,retrieval,اشرح الزيادة التدريجية في الحمل من الكتاب,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,bm25,0,0,
-40,ar,retrieval,اشرح الزيادة التدريجية في الحمل من الكتاب,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,hybrid,0,0,Gym Book p.2|Gym Book p.13|Gym Book p.5|Gym Book p.7|Gym Book p.3
+40,ar,retrieval,اشرح الزيادة التدريجية في الحمل من الكتاب,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,hybrid,0,0,Gym Book p.13|Gym Book p.2|Gym Book p.5|Gym Book p.7|Gym Book p.3

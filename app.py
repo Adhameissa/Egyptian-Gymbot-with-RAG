@@ -63,15 +63,20 @@ if "saved_profile" not in st.session_state or submitted:
         "equipment": list(gear), "sore": list(sore),
     }
 p = st.session_state.saved_profile
+if p["age"] < 18 or p["medical"]:
+    st.info("Personalized calorie and exercise plans are unavailable for this profile. "
+            "Please discuss an appropriate plan with a qualified healthcare professional.")
+    st.stop()
+if not p["equipment"]:
+    st.warning("Pick at least one kind of equipment and build the plan again.")
+    st.stop()
 remember(p)
 goal_targets = engine.targets(p)
 for note in goal_targets["notes"]:
     st.warning(note)
-if not p["equipment"]:
-    st.warning("Pick at least one kind of equipment, then build the plan again.")
-
-food_tab, train_tab, ask_tab = st.tabs(["🍽️ Meals", "🏋️ Training", "💬 Ask"])
-with food_tab:
+view = st.radio("View", ["🍽️ Meals", "🏋️ Training", "💬 Ask"], horizontal=True,
+                label_visibility="collapsed", key="main_view")
+if view == "🍽️ Meals":
     cols = st.columns(5)
     cols[0].metric("Calories", f"{goal_targets['kcal']} kcal")
     cols[1].metric("Protein", f"{goal_targets['protein']} g")
@@ -122,9 +127,14 @@ with food_tab:
         flat = flat.drop(columns=["Role"])
     st.download_button("Download week (CSV)", flat.to_csv(index=False).encode("utf-8-sig"), "meal_plan.csv")
 
-with train_tab:
+if view == "🏋️ Training":
     training = st.session_state.training
     st.subheader(training["split"])
+    schedules = {2: "Mon, Thu", 3: "Mon, Wed, Fri", 4: "Mon, Tue, Thu, Fri",
+                 5: "Mon, Tue, Wed, Fri, Sat", 6: "Mon, Tue, Wed, Thu, Fri, Sat"}
+    st.caption("Example schedule · " + schedules[p["days"]] + ". Move days to suit recovery.")
+    st.caption("For general health, adults can also build toward regular aerobic activity. "
+               "Start at a manageable level and increase gradually.")
     st.caption(f"{training['intensity']} · {training['style']} · {training['sets']} sets · {training['reps']} reps · rest {training['rest']} s · tempo {training['tempo']}")
     for note in training["notes"]:
         st.write(note)
@@ -141,7 +151,7 @@ with train_tab:
     if export_rows:
         st.download_button("Download training (CSV)", pd.DataFrame(export_rows).to_csv(index=False).encode("utf-8-sig"), "training_plan.csv")
 
-with ask_tab:
+if view == "💬 Ask":
     st.caption("Answers use your current plan plus matching rows from the food, exercise, and Gym Book data.")
     st.session_state.setdefault("messages", [])
     for message in st.session_state.messages:

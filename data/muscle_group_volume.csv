@@ -1,7 +1,7 @@
 muscle_group_volume,muscle_group,sets_per_week_beginner,sets_per_week_intermediate,sets_per_week_advanced,frequency_per_week,priority_exercises
-Chest,Chest,9-12,12-18,16-22,2-3,Barbell Bench Press Incline Dumbbell Press Dips
-Back,Back,12-15,15-20,18-25,2-3,Deadlift Pull-ups Barbell Row
-Legs,Legs,12-16,16-20,20-28,2-3,Barbell Squat Romanian Deadlift Leg Press
-Shoulders,Shoulders,9-12,12-16,16-20,2-3,Overhead Press Lateral Raises
-Arms,Arms,8-12,12-16,16-22,2-3,Barbell Curl Tricep Pushdown
-Core,Core,9-12,12-15,15-18,3-4,Plank Hanging Leg Raises Cable Crunches
+Chest,Chest,4-8,6-12,8-16,2-3,Barbell Bench Press Dumbbell Bench Press
+Back,Back,4-8,6-12,8-16,2-3,Lat Pulldown Seated Cable Row
+Legs,Legs,4-8,6-12,8-16,2-3,Bodyweight Squat Romanian Deadlift Leg Press
+Shoulders,Shoulders,4-8,6-12,8-16,2-3,Dumbbell Shoulder Press Cable Lateral Raise
+Arms,Arms,4-8,6-12,8-16,2-3,Dumbbell Curl Tricep Pushdown
+Core,Core,4-8,6-10,8-12,2-3,Plank Dead Bug Cable Crunch

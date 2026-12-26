@@ -26,7 +26,7 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 - Ask about foods, exercises, splits, intensity, the Gym Book, or the current plan. Split aliases such as PPL and Arnold resolve to their matching plans.
 - Keep chat history during the Streamlit session and show the sources used for answers.
 - Answer explicit nutrient quantities and food comparisons in Python, with comparable per-100-g values when portions are unspecified.
-- Look up food definitions and bare catalog names, with common spellings in `data/food_glossary.csv`.
+- Look up food definitions and bare catalog names, with common spellings in `data/food_glossary.csv`. A small spelling correction handles clear single-word matches. Broad food categories prompt for a specific preparation.
 - Route pain, allergy and crash-diet questions before retrieval. Unsupported questions receive a data-not-found response.
 - Use optional multilingual embeddings with BM25 rank fusion for general retrieval, and optional structured LangChain extraction for nutrition questions.
 - Order compound movements before isolation and core work.
@@ -87,7 +87,7 @@ python -m streamlit run app.py
 
 1. Open the local URL printed by Streamlit.
 2. Set your profile, training location, goal, experience, available days, food restrictions, and any sore areas in the sidebar.
-3. Select **Build my plan** and explore the **Meals** and **Training** tabs.
+3. Select **Build my plan** and explore the **Meals** and **Training** views.
 4. Use **Ask** for questions such as “What are the calories in koshari?”, “Push pull leg plan”, or “What should I train on Day 2?”
 5. Use the shuffle, swap, and download controls to adjust or export the plan.
 
@@ -109,11 +109,21 @@ The following screenshots were captured from the running Streamlit app using the
 
 ## 📈 Results
 
-The catalog includes foods, exercises, training guides, recipes, and Gym Book chunks. The local regression checks include 10 scripted chat questions, 55 scenarios and 16 reported-behavior cases.
+The planner uses a 33-entry starter exercise list with explicit instructions,
+conservative weekly direct-set caps and minimum rest periods. See the
+[planning policy](docs/planning-policy.md) for assumptions, evidence and limits.
+Personalized plans are withheld for minors and users reporting relevant medical
+conditions. Independent professional review is needed before public deployment.
+The merged catalog currently has 265 distinct food names, of which 199 have an
+unrecorded source. Treat those values as estimates. Dietary tags are inferred and
+cannot verify allergens or cross-contact. Review provenance and ingredients before
+using the catalog for public nutrition guidance.
+
+The catalog includes foods, exercises, training guides, recipes, and Gym Book chunks. The local regression checks include 10 scripted chat questions, 55 scenarios, 21 reported-behavior cases and 45 planning combinations.
 
 ### Retrieval evaluation
 
-On the 40-question bilingual pilot set, raw BM25 Hit@5 was 47.5% and quantized ONNX hybrid Hit@5 was 60.0%. With bilingual query expansion, both reached 95.0%. These are results on a small, hand-authored development set, not held-out performance. See [evaluation notes](eval/README.md) and the per-question CSVs.
+On the 40-question bilingual pilot set, raw BM25 Hit@5 was 47.5% and quantized ONNX hybrid Hit@5 was 62.5%. With bilingual query expansion, BM25 reached 95.0% and hybrid reached 97.5%. These are results on a small, hand-authored development set, not held-out performance. See [evaluation notes](eval/README.md) and the per-question CSVs.
 
 Run the checks from the project root.
 
@@ -123,11 +133,23 @@ python test_fixes.py
 python simulate_chat.py
 python test_scenarios.py
 python test_reported_cases.py
+python test_production_plans.py
+python test_llm_intent.py
 python evaluate_retrieval.py
 python evaluate_retrieval.py --expanded
 ```
 
-`test_engine.py` checks targets, equipment, volume caps, diet tags, and search routing. `test_fixes.py` covers safety and chat regressions. `simulate_chat.py` prints sample conversations. `test_scenarios.py` covers split aliases, source retrieval, profile constraints, and plan balance.
+`test_engine.py` checks targets, equipment, volume caps, diet tags, and search routing. `test_fixes.py` covers safety and chat regressions. `simulate_chat.py` prints sample conversations. `test_scenarios.py` covers split aliases, source retrieval, profile constraints, and plan balance. `test_production_plans.py` checks 45 planning combinations. `test_llm_intent.py` tests the optional model integration with a mock provider.
+
+For a browser smoke test, install the development dependency and Chromium, then run the test. It starts and stops its own Streamlit server and checks navigation, chat, downloads and restricted profiles.
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+python test_ui_smoke.py
+```
+
+Set `GYMBOT_CHROME_PATH` to use an existing Chrome executable. The browser test runs without a Groq key. Live provider responses require a separate check with your own key.
 
 The evaluation commands require the downloaded multilingual model. They compare both retrievers on the same corpus.
 

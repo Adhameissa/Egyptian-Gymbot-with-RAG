@@ -1,5 +1,6 @@
 """Profile plans from the CSVs, plus BM25 answers over food, exercises, and the Gym Book."""
 import json, os, random, re
+from functools import lru_cache
 import pandas as pd
 from rank_bm25 import BM25Okapi
 
@@ -113,6 +114,7 @@ class Engine:
         self.volume = self._csv("muscle_group_volume.csv")
         self.frequency = self._csv("training_frequency.csv")
         self.food_glossary = self._csv("food_glossary.csv")
+        self.planner_exercises = self._csv("planner_exercises.csv")
         self._names_by_len = sorted(ex.exercise_name.tolist(), key=len, reverse=True)
 
         self.food_docs = self._food_docs()
@@ -264,12 +266,10 @@ class Engine:
         plausible = ((4 * macros[0] + 4 * macros[1] + 9 * macros[2] - picked.calories).abs() <= picked.calories * .3) | (picked.calories < 60)
         return picked[plausible].to_dict("records")
 
+    @lru_cache(maxsize=32)
     def _pools(self, diets):
-        key = tuple(diets)
-        if getattr(self, "_pool_key", None) != key:
-            self._pool_key = key
-            self._pool_cache = {role: self._pool(role, diets) for role in QTY}
-        return self._pool_cache
+        # Cache each immutable diet key independently across Streamlit sessions.
+        return {role: self._pool(role, diets) for role in QTY}
 
     def _seed(self, p, extra=""):
         goal = self.targets(p)

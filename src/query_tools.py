@@ -1,6 +1,7 @@
 """Conservative bilingual entity matching and deterministic food calculations."""
 import re
 import unicodedata
+from difflib import SequenceMatcher
 
 
 def normalize(text):
@@ -24,6 +25,8 @@ ALIASES = {
     'shakshuka': ('shakshuka', 'shakshouka', 'شكشوكة', 'الشكشوكة'),
     'greek yogurt': ('greek yogurt', 'الزبادي اليوناني', 'زبادي يوناني'),
     'olive oil': ('olive oil', 'زيت الزيتون'),
+    'red pasta': ('red pasta', 'macarona bel salsa', 'مكرونة بالصلصة'),
+    'sogo': ('sogo', 'سجق', 'السجق'),
 }
 NUMBER = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,
           'half': .5, 'واحد': 1, 'واحدة': 1, 'اتنين': 2, 'اثنين': 2, 'تلاتة': 3, 'ثلاثة': 3}
@@ -34,7 +37,10 @@ NUTRIENTS = {'protein': ('protein', 'بروتين', 'بروتينات', 'الب�
 PREFERRED = {'egg': 'boiled eggs', 'ful medames': 'ful medames', 'koshari': 'koshari',
              'molokhia': 'molokhia with rice', 'taameya': 'taameya (falafel)',
              'apple': 'apple', 'banana': 'banana', 'shakshuka': 'shakshouka',
-             'white rice': 'plain boiled rice'}
+             'white rice': 'plain boiled rice', 'red pasta': 'red pasta (macarona bel salsa)',
+             'sogo': 'sogo (egyptian sausage)', 'chicken breast': 'roasted chicken breast (skinless)',
+             'lentils': 'cooked lentils (plain)', 'greek yogurt': 'greek yogurt', 'olive oil': 'olive oil',
+             'brown rice': 'brown rice'}
 
 
 def definition_term(query):
@@ -58,6 +64,44 @@ def definition_reply(query, food, glossary):
     for key, aliases in ALIASES.items():
         if term in {normalize(a) for a in aliases}:
             return lookup.get(PREFERRED.get(key, key))
+    # Many Egyptian catalog names include an English explanation in parentheses.
+    short_names = {}
+    for name in food.food_name:
+        short = normalize(re.sub(r'\s*\([^)]*\)\s*$', '', name).strip())
+        if short != normalize(name):
+            short_names.setdefault(short, set()).add(name)
+    if term in short_names and len(short_names[term]) == 1:
+        return next(iter(short_names[term]))
+    # Correct small spelling errors only for a single, distinctive word.
+    # Require a clear winner so ambiguous words can still be clarified.
+    if re.fullmatch(r'[a-z]{5,}', term):
+        candidates = {}
+        for word, name in lookup.items():
+            if re.fullmatch(r'[a-z]{5,}', word):
+                candidates[name] = SequenceMatcher(None, term, word).ratio()
+        for key, aliases in ALIASES.items():
+            name = lookup.get(PREFERRED.get(key, key))
+            if name:
+                for alias in aliases:
+                    if re.fullmatch(r'[a-z]{5,}', alias):
+                        candidates[name] = max(candidates.get(name, 0), SequenceMatcher(None, term, alias).ratio())
+        ranked = sorted(candidates.items(), key=lambda item: (-item[1], item[0]))
+        if ranked and ranked[0][1] >= .84 and (len(ranked) == 1 or ranked[0][1] - ranked[1][1] >= .08):
+            return ranked[0][0]
+    return None
+
+
+def clarify_food_group(query, food, glossary):
+    """Ask for a specific catalog item before calculating a generic food group."""
+    q = normalize(query)
+    if food_entities(q, food):
+        return None
+    for row in glossary.to_dict('records'):
+        aliases = [row['term'], *str(row['aliases']).split('|')]
+        if any(matches(q, a.strip()) for a in aliases):
+            return (f"{row['term']} has several catalog entries. Please specify a type or preparation. "
+                    f"Examples include {row['related_dishes']}.",
+                    [(f"Project glossary · {row['term']}", row['source'])])
     return None
 
 

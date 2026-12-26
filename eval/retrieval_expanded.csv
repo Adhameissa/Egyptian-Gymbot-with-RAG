@@ -33,27 +33,27 @@ id,language,category,query,expected_sources,mode,hit_at_5,first_relevant_rank,to
 16,ar,retrieval,زيت الزيتون فيه كام دهون؟,Food · Olive Oil,hybrid,1,2,Food · Ful Medames with Olive Oil|Food · Olive Oil|Food · Dukkah with Bread and Oil|Recipe · Ful Medames|Food · Labneh
 17,en,retrieval,How do I perform a bodyweight squat?,Exercise · Bodyweight Squat,bm25,1,2,Gym Book p.6|Exercise · Bodyweight Squat|Gym Book p.23|Gym Book p.4|Gym Book p.4
 17,en,retrieval,How do I perform a bodyweight squat?,Exercise · Bodyweight Squat,hybrid,1,1,Exercise · Bodyweight Squat|Exercise · Freehand Jump Squat|Gym Book p.6|Exercise · Weighted Jump Squat|Exercise · Bottoms Up
-18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,bm25,1,1,Exercise · Bodyweight Squat|Exercise · Freehand Jump Squat|Exercise · Hack Squat|Exercise · Barbell Squat|Exercise · Bulgarian Split Squat
-18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,hybrid,1,1,Exercise · Bodyweight Squat|Exercise · Hack Squat|Exercise · Barbell Squat|Exercise · Weighted Jump Squat|Exercise · Weighted Sissy Squat
-19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,bm25,1,1,Exercise · Barbell Bench Press|Gym Book p.147|Gym Book p.145|Exercise · Decline Bench Press|Plan day · Chest and Arms
+18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,bm25,1,1,Exercise · Bodyweight Squat|Exercise · Freehand Jump Squat|Volume · Legs|Exercise · Hack Squat|Exercise · Barbell Squat
+18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,hybrid,1,1,Exercise · Bodyweight Squat|Exercise · Hack Squat|Exercise · Weighted Sissy Squat|Exercise · Weighted Jump Squat|Exercise · Barbell Squat
+19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,bm25,1,1,Exercise · Barbell Bench Press|Gym Book p.145|Gym Book p.147|Exercise · Decline Bench Press|Plan day · Chest and Arms
 19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,hybrid,1,3,Gym Book p.147|Gym Book p.145|Exercise · Barbell Bench Press|Exercise · Decline Bench Press|Gym Book p.148
-20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,bm25,1,1,Exercise · Barbell Bench Press|Gym Book p.147|Gym Book p.145|Exercise · Decline Bench Press|Plan day · Chest and Arms
-20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,hybrid,0,0,Gym Book p.147|Gym Book p.145|Gym Book p.146|Gym Book p.138|Gym Book p.148
+20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,bm25,1,1,Exercise · Barbell Bench Press|Gym Book p.145|Gym Book p.147|Exercise · Decline Bench Press|Plan day · Chest and Arms
+20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,hybrid,1,4,Gym Book p.147|Gym Book p.145|Gym Book p.146|Exercise · Barbell Bench Press|Gym Book p.148
 21,en,retrieval,How do I hold a plank?,Exercise · Plank,bm25,1,1,Exercise · Plank|Exercise · Side Plank|Gym Book p.6|Gym Book p.23|Exercise · Push Up to Side Plank
 21,en,retrieval,How do I hold a plank?,Exercise · Plank,hybrid,1,2,Exercise · Side Plank|Exercise · Plank|Exercise · Push Up to Side Plank|Gym Book p.6|Exercise · Standing Cable Wood Chop
 22,ar,retrieval,ازاي اعمل بلانك؟,Exercise · Plank,bm25,1,1,Exercise · Plank|Exercise · Side Plank|Exercise · Push Up to Side Plank|Volume · Core|Plan day · Full Body A
-22,ar,retrieval,ازاي اعمل بلانك؟,Exercise · Plank,hybrid,1,1,Exercise · Plank|Exercise · Push Up to Side Plank|Volume · Core|Exercise · Side Plank|Gym Book p.35
+22,ar,retrieval,ازاي اعمل بلانك؟,Exercise · Plank,hybrid,1,1,Exercise · Plank|Exercise · Push Up to Side Plank|Exercise · Side Plank|Gym Book p.35|Gym Book p.15
 23,en,retrieval,How do I do a wall slide?,Exercise · Wall Slide,bm25,1,1,Exercise · Wall Slide|Gym Book p.6|Gym Book p.4|Gym Book p.23|Gym Book p.4
 23,en,retrieval,How do I do a wall slide?,Exercise · Wall Slide,hybrid,1,1,Exercise · Wall Slide|Exercise · Bent Over One-Arm Long Bar Row|Exercise · Bent Over Two-Arm Long Bar Row|Gym Book p.148|Exercise · Barbell Ab Rollout - On Knees
 24,ar,retrieval,ازاي اعمل وال سلايد؟,Exercise · Wall Slide,bm25,1,1,Exercise · Wall Slide|Exercise · Handstand Push-Ups|Exercise · Cable Rope Rear-Delt Rows|Exercise · Hyperextensions With No Hyperextension Bench|Exercise · Bent Over Two-Arm Long Bar Row
 24,ar,retrieval,ازاي اعمل وال سلايد؟,Exercise · Wall Slide,hybrid,1,1,Exercise · Wall Slide|Exercise · Dumbbell Squat To A Bench|Exercise · Handstand Push-Ups|Exercise · Squat with Plate Movers|Exercise · Cable Rope Rear-Delt Rows
 25,en,retrieval,Explain Romanian deadlift technique,Exercise · Romanian Deadlift,bm25,1,1,Exercise · Romanian Deadlift|Volume · Legs|Plan day · Legs|Plan day · Lower Body Day 1|Plan day · Leg Day 1
 25,en,retrieval,Explain Romanian deadlift technique,Exercise · Romanian Deadlift,hybrid,1,1,Exercise · Romanian Deadlift|Exercise · Deadlift|Exercise · Leverage Deadlift|Plan day · Full Body A|Gym Book p.139
-26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,bm25,1,1,Exercise · Romanian Deadlift|Volume · Legs|Plan day · Legs|Plan day · Leg Day 1|Plan day · Lower Body Day 1
-26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,hybrid,1,1,Exercise · Romanian Deadlift|Volume · Legs|Plan day · Legs|Gym Book p.14|Plan day · Full Body A
-27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,bm25,1,1,Exercise · Lateral Raises|Plan day · Shoulders|Plan day · Back and Shoulders|Plan day · Shoulder Day|Volume · Shoulders
+26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,bm25,1,1,Exercise · Romanian Deadlift|Volume · Legs|Plan day · Legs|Plan day · Lower Body Day 1|Plan day · Leg Day 1
+26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,hybrid,1,1,Exercise · Romanian Deadlift|Volume · Legs|Plan day · Legs|Plan day · Full Body A|Gym Book p.14
+27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,bm25,1,1,Exercise · Lateral Raises|Plan day · Shoulders|Plan day · Back and Shoulders|Plan day · Shoulder Day|Gym Book p.102
 27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,hybrid,1,1,Exercise · Lateral Raises|Exercise · Dumbbell Step Ups|Plan day · Shoulders|Exercise · Side Lateral Raise|Plan day · Back and Shoulders
-28,ar,retrieval,ازاي اعمل الرفرفة الجانبية؟,Exercise · Lateral Raises,bm25,1,1,Exercise · Lateral Raises|Plan day · Shoulders|Plan day · Back and Shoulders|Plan day · Shoulder Day|Volume · Shoulders
+28,ar,retrieval,ازاي اعمل الرفرفة الجانبية؟,Exercise · Lateral Raises,bm25,1,1,Exercise · Lateral Raises|Plan day · Shoulders|Plan day · Back and Shoulders|Plan day · Shoulder Day|Gym Book p.102
 28,ar,retrieval,ازاي اعمل الرفرفة الجانبية؟,Exercise · Lateral Raises,hybrid,1,1,Exercise · Lateral Raises|Exercise · One-Arm Incline Lateral Raise|Exercise · Front Raises|Exercise · Dumbbell Lying Rear Lateral Raise|Plan day · Shoulders
 29,en,retrieval,What is the Full Body workout split?,Split · Full Body,bm25,1,1,Split · Full Body|Split · Full Body 2|Plan day · Full Body C|Gym Book p.12|Gym Book p.12
 29,en,retrieval,What is the Full Body workout split?,Split · Full Body,hybrid,1,1,Split · Full Body|Split · Full Body 2|Split · 5 Day Split|Split · Bro Split|Split · Arnold Split
@@ -64,13 +64,13 @@ id,language,category,query,expected_sources,mode,hit_at_5,first_relevant_rank,to
 32,ar,retrieval,اشرح تقسيمة بوش بول ليجز,Split · Push Pull Legs,bm25,1,1,Split · Push Pull Legs|Plan day · Pull Day 1|Plan day · Push Day 1|Plan day · Push Day 2|Plan day · Pull Day 2
 32,ar,retrieval,اشرح تقسيمة بوش بول ليجز,Split · Push Pull Legs,hybrid,1,4,Exercise · Pull Through|Exercise · Snatch Pull|Exercise · Jefferson Squats|Split · Push Pull Legs|Exercise · Full Range-Of-Motion Lat Pulldown
 33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,bm25,1,1,Intensity · High Intensity|Gym Book p.33|Gym Book p.33|Intensity · Moderate Intensity|Intensity · Low Intensity
-33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,hybrid,1,1,Intensity · High Intensity|Intensity · Moderate Intensity|Intensity · Very High Intensity|Intensity · Low Intensity|Gym Book p.31
+33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,hybrid,1,1,Intensity · High Intensity|Intensity · Moderate Intensity|Gym Book p.31|Intensity · Low Intensity|Intensity · Very High Intensity
 34,ar,retrieval,ايه عدد العدات والراحة في الشدة العالية؟,Intensity · High Intensity,bm25,1,1,Intensity · High Intensity|Intensity · Very High Intensity|Plan day · Shoulders|Gym Book p.131|Plan day · Legs
-34,ar,retrieval,ايه عدد العدات والراحة في الشدة العالية؟,Intensity · High Intensity,hybrid,1,1,Intensity · High Intensity|Intensity · Very High Intensity|Intensity · HIIT Style|Plan day · Shoulders|Gym Book p.102
-35,en,retrieval,What is weekly chest volume?,Volume · Chest,bm25,1,2,Split · Push Pull Legs|Volume · Chest|Split · Full Body 2|Split · Arnold Split|Split · 5 Day Split
-35,en,retrieval,What is weekly chest volume?,Volume · Chest,hybrid,1,1,Volume · Chest|Volume · Arms|Volume · Core|Volume · Legs|Volume · Back
-36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,bm25,1,2,Split · Push Pull Legs|Volume · Chest|Split · Full Body 2|Split · Arnold Split|Split · 5 Day Split
-36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,hybrid,1,1,Volume · Chest|Volume · Arms|Volume · Shoulders|Volume · Legs|Volume · Back
+34,ar,retrieval,ايه عدد العدات والراحة في الشدة العالية؟,Intensity · High Intensity,hybrid,1,1,Intensity · High Intensity|Intensity · Very High Intensity|Intensity · HIIT Style|Plan day · Shoulders|Intensity · Moderate Intensity
+35,en,retrieval,What is weekly chest volume?,Volume · Chest,bm25,1,2,Split · Push Pull Legs|Volume · Chest|Split · 5 Day Split|Split · Arnold Split|Frequency · 6 Days
+35,en,retrieval,What is weekly chest volume?,Volume · Chest,hybrid,1,1,Volume · Chest|Volume · Arms|Volume · Back|Volume · Core|Volume · Shoulders
+36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,bm25,1,2,Split · Push Pull Legs|Volume · Chest|Split · 5 Day Split|Split · Arnold Split|Frequency · 6 Days
+36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,hybrid,1,1,Volume · Chest|Volume · Arms|Volume · Back|Volume · Shoulders|Volume · Legs
 37,en,retrieval,What does the Gym Book say about warming up?,Gym Book p.32|Gym Book p.34|Gym Book p.36,bm25,0,0,Gym Book p.31|Gym Book p.39|Gym Book p.8|Gym Book p.12|Gym Book p.18
 37,en,retrieval,What does the Gym Book say about warming up?,Gym Book p.32|Gym Book p.34|Gym Book p.36,hybrid,0,0,Gym Book p.38|Gym Book p.31|Gym Book p.41|Gym Book p.39|Gym Book p.64
 38,ar,retrieval,الكتاب بيقول ايه عن التسخين قبل التمرين؟,Gym Book p.32|Gym Book p.34|Gym Book p.36,bm25,1,1,Gym Book p.34|Gym Book p.31|Gym Book p.37|Food · Milk with Oats|Gym Book p.133

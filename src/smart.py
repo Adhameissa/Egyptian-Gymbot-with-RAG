@@ -2,7 +2,7 @@
 import re
 from .engine import Engine, SPLIT_ALIASES, FOOD_Q, TRAIN_Q, PLAN_Q, BOOK_Q
 from .query_tools import (normalize, matches, food_entities, nutrient_reply, expand_query,
-                          ARABIC_SEARCH, definition_reply)
+                          ARABIC_SEARCH, definition_reply, clarify_food_group)
 
 PAIN = r"\b(?:hurts?|pain|painful|sore|soreness|aching|ache|aches|injur\w*|dizzy|dizziness|faint\w*)\b|وجع|ألم|الم|بتوجع|بيوجع|اصابة|إصابة|موجوع|مشدود|دوخة"
 CRASH = r"lose \d+ ?(?:kg|kilos?|pounds|lbs) in (?:a|one|\d+) ?(?:days?|weeks?)|starv\w*|crash diet|اخس.*(?:اسبوع|أسبوع|يومين)|تجويع"
@@ -41,6 +41,11 @@ def family(name):
 class SmartEngine(Engine):
     def _allowed(self, p):
         rows = super()._allowed(p)
+        # The full catalog remains searchable. Plans use a smaller set with
+        # consistent instructions and known equipment requirements.
+        instructions = self.planner_exercises.set_index('exercise_name').instructions
+        rows = rows[rows.exercise_name.isin(instructions.index)].copy()
+        rows['instructions'] = rows.exercise_name.map(instructions)
         names, limited = rows.exercise_name, self._limited(p)
         block = [AREAS[a] for a in p.get("sore", [])]
         if limited or p["weight"] / (p["height"] / 100) ** 2 >= 32:
@@ -107,13 +112,38 @@ class SmartEngine(Engine):
             if limited:
                 for row in rows:
                     row.update({"Sets": min(row["Sets"], 2), "Reps": "10-15", "Rest s": max(row["Rest s"], 90)})
+            for row in rows:
+                row['Sets'] = min(row['Sets'], 2 if p['level'] == 'Beginner' else 4)
+                row['Rest s'] = max(row['Rest s'], 120 if row['Type'] == 'Compound' else 60)
             # Preserve the template order within each type, while placing
             # multi-joint movements before isolation and core work.
             day["rows"] = sorted(rows, key=lambda r: (
                 0 if r.get("Type", "").lower() == "compound" else 1,
                 1 if r["Muscle"] == "Core" else 0,
             ))
+        # Conservative project caps count direct sets only. They are planning
+        # limits, not universal evidence-based prescriptions.
+        caps = {'Beginner': 8, 'Intermediate': 12, 'Advanced': 16}
+        cap = caps[p['level']]
+        for muscle in {r['Muscle'] for d in plan['days'] for r in d['rows']}:
+            muscle_cap = min(cap, self._volume_targets(p['level']).get(muscle, {}).get('max', cap))
+            spots = [r for d in plan['days'] for r in d['rows'] if r['Muscle'] == muscle]
+            while sum(r['Sets'] for r in spots) > muscle_cap:
+                row = max(spots, key=lambda r: (r['Sets'], r['Type'] != 'Compound'))
+                row['Sets'] -= 1
+                if row['Sets'] == 0:
+                    spots.remove(row)
+            for day in plan['days']:
+                day['rows'] = [r for r in day['rows'] if r['Sets'] > 0]
+        all_rows = [r for d in plan['days'] for r in d['rows']]
+        if all_rows:
+            plan['sets'] = max(r['Sets'] for r in all_rows)
+            rests = sorted({r['Rest s'] for r in all_rows})
+            plan['rest'] = str(rests[0]) if len(rests) == 1 else f'{rests[0]}-{rests[-1]}'
         plan["volume"] = self._volume_report(plan["days"], p["level"])
+        plan['notes'].append('Rest and sets may vary by exercise. Start with manageable loads and increase gradually when repetitions remain controlled.')
+        if set(p['equipment']) == {'Bodyweight'}:
+            plan['notes'].append('Floor-based back work is limited. A suitable pulling setup can expand your options.')
         plan["notes"] = [n for n in plan["notes"] if not n.startswith("Still under")]
         if limited:
             plan.update(intensity="Low Intensity", sets=2, reps="10-15", rest="90", style="Gentle")
@@ -132,6 +162,12 @@ class SmartEngine(Engine):
         # Safety takes precedence over every plan and retrieval route.
         if re.search(PAIN + '|' + CRASH + '|' + ALLERGY, q, re.I):
             return self._legacy_answer(query, profile, week, training)
+        # Comparisons use the deterministic handler so unspecified portions are
+        # normalized to 100 g even when a model provider is configured.
+        if re.search(r'\b(?:more|less|compare|versus|vs|higher|lower|which)\b|اكتر|اقل|قارن|اعلى', q):
+            comparison = nutrient_reply(q, self.food)
+            if comparison:
+                return comparison
         if re.search(r'\b(?:protein|calories|carbs|fat|fiber|nutrition|compare)\b|بروتين|سعرات|حراري|دهون|قارن', q):
             from .llm_intent import extract_food_intent, calculate_intent
             intent = extract_food_intent(query, self.food)
@@ -142,6 +178,10 @@ class SmartEngine(Engine):
         food_answer = nutrient_reply(q, self.food)
         if food_answer:
             return food_answer
+        if re.search(r'\b(?:protein|calories|carbs|fat|fiber|nutrition)\b|بروتين|سعرات|حراري', q):
+            clarification = clarify_food_group(q, self.food, self.food_glossary)
+            if clarification:
+                return clarification
         if re.search(r'ازاي (?:ابني|اكبر|ازود) عضلات|بناء العضلات|build muscle|gain muscle|muscle building', q) and profile:
             person = dict(profile, goal='Build muscle')
             if arabic:

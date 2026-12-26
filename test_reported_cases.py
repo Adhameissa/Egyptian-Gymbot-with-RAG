@@ -25,4 +25,9 @@ for day in training['days']:
     assert ranks == sorted(ranks), day['title']
 assert '100 g' in engine.answer('protein in 100 g of Boiled Eggs')[0]
 assert '12.6' in engine.answer('how much protein is in two eggs')[0]
+for question, expected in [('what is chicken breast', 'Roasted Chicken Breast'),
+                           ('what is lentils', 'Cooked Lentils'),
+                           ('brown rice', 'Brown Rice'), ('greek yogurt', 'Greek Yogurt')]:
+    answer, _ = engine.answer(question)
+    assert expected.lower() in answer.lower(), (question, answer)
 print(f'Passed {len(cases)} behavior cases')
