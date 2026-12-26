@@ -35,7 +35,7 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 - Python and Streamlit for the application
 - pandas for loading and processing the datasets
 - BM25 retrieval through `rank-bm25` for relevant source rows and passages
-- Sentence Transformers with multilingual MiniLM embeddings and reciprocal-rank fusion
+- Quantized multilingual MiniLM with ONNX Runtime and reciprocal-rank fusion
 - PyPDF2 for indexing the Gym Book
 - LangChain’s OpenAI-compatible client for optional Groq responses
 - python-dotenv for local configuration
@@ -50,11 +50,20 @@ cd Egyptian-Gymbot-with-RAG
 python -m pip install -r requirements.txt
 ```
 
-For hybrid retrieval, download the multilingual model once into the local cache.
+For hybrid retrieval, download the quantized multilingual encoder once into the local cache.
 
 ```bash
 python -m src.hybrid --download
 ```
+
+This downloads the ONNX AVX2 encoder and tokenizer without loading PyTorch weights.
+The quantized export reduces memory use on compatible x64 CPUs. If it cannot
+run on your machine, the app falls back to BM25. You can force that mode with
+`GYMBOT_RETRIEVAL=bm25`.
+
+On Windows, an error 1455 indicates insufficient committed memory. If other
+programs also encounter it, check the Windows virtual-memory settings and
+consider a system-managed paging file with sufficient free disk space.
 
 The default `GYMBOT_RETRIEVAL=auto` uses the cached model when available and falls back to BM25 when it is unavailable. Set `GYMBOT_RETRIEVAL=bm25` to force lexical retrieval. The first hybrid query builds the local document embeddings and can take longer.
 
@@ -103,7 +112,7 @@ The catalog includes foods, exercises, training guides, recipes, and Gym Book ch
 
 ### Retrieval evaluation
 
-On the 40-question bilingual pilot set, raw BM25 Hit@5 was 47.5% and raw hybrid Hit@5 was 65.0%. With the project’s bilingual query expansion, BM25 reached 95.0% and hybrid reached 97.5%. These are results on a small, hand-authored development set, not held-out performance. See [evaluation notes](eval/README.md) and the per-question CSVs.
+On the 40-question bilingual pilot set, raw BM25 Hit@5 was 47.5% and quantized ONNX hybrid Hit@5 was 60.0%. With bilingual query expansion, both reached 95.0%. These are results on a small, hand-authored development set, not held-out performance. See [evaluation notes](eval/README.md) and the per-question CSVs.
 
 Run the checks from the project root.
 

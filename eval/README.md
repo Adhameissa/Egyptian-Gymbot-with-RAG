@@ -15,7 +15,9 @@ python test_reported_cases.py
 ```
 
 Both modes rank the same combined corpus. BM25 scores lexical matches.
-Hybrid combines BM25 and multilingual MiniLM ranks using reciprocal-rank fusion.
+Hybrid combines BM25 and quantized ONNX multilingual MiniLM ranks using
+reciprocal-rank fusion. The encoder runs in a separate process to avoid
+native-library import conflicts on Windows.
 Hit@5 is the fraction of questions with at least one accepted source in the
 first five results. MRR@5 averages the reciprocal rank of the first accepted
 source, using zero when none appears.
@@ -23,9 +25,9 @@ source, using zero when none appears.
 | Query form | Retriever | English Hit@5 | Arabic Hit@5 | Overall Hit@5 |
 | --- | --- | --- | --- | --- |
 | Raw | BM25 | 19/20 | 0/20 | 19/40 |
-| Raw | Hybrid | 19/20 | 7/20 | 26/40 |
+| Raw | Hybrid | 19/20 | 5/20 | 24/40 |
 | Expanded | BM25 | 19/20 | 19/20 | 38/40 |
-| Expanded | Hybrid | 19/20 | 20/20 | 39/40 |
+| Expanded | Hybrid | 19/20 | 19/20 | 38/40 |
 
 The raw and expanded result files contain rankings for every question. This is
 a small, hand-authored development set. The Arabic glossary was developed

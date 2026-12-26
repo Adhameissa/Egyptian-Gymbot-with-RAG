@@ -2,80 +2,80 @@ id,language,category,query,expected_sources,mode,hit_at_5,first_relevant_rank,to
 1,en,retrieval,How many calories in Koshari?,Food · Koshari,bm25,1,3,"Food · Koshari, home recipe|Food · Koshari, low-oil vegan|Food · Koshari|Recipe · Koshari|Food · Brown Lentils"
 1,en,retrieval,How many calories in Koshari?,Food · Koshari,hybrid,1,4,"Food · Koshari, home recipe|Food · Koshari, low-oil vegan|Food · Kushari Bowl|Food · Koshari|Food · Konafa"
 2,ar,retrieval,كام سعر حراري في الكشري؟,Food · Koshari,bm25,0,0,
-2,ar,retrieval,كام سعر حراري في الكشري؟,Food · Koshari,hybrid,0,0,Gym Book p.125|Gym Book p.110|Food · Grilled Bolti Fillet|Food · Stuffed Vine Leaves (Cold)|Gym Book p.70
+2,ar,retrieval,كام سعر حراري في الكشري؟,Food · Koshari,hybrid,0,0,Gym Book p.125|Gym Book p.110|Gym Book p.47|Food · Grilled Bolti Fillet|Gym Book p.37
 3,en,retrieval,What is the nutrition of Ful Medames?,Food · Ful Medames,bm25,1,4,"Food · Ful Medames, light|Food · Ful Medames with Olive Oil|Recipe · Ful Medames|Food · Ful Medames|Food · Cooked Fava Beans (plain)"
 3,en,retrieval,What is the nutrition of Ful Medames?,Food · Ful Medames,hybrid,1,4,"Food · Ful Medames, light|Recipe · Ful Medames|Food · Cooked Fava Beans (plain)|Food · Ful Medames|Food · Ful Medames with Olive Oil"
 4,ar,retrieval,ايه القيم الغذائية للفول المدمس؟,Food · Ful Medames,bm25,0,0,
-4,ar,retrieval,ايه القيم الغذائية للفول المدمس؟,Food · Ful Medames,hybrid,0,0,Gym Book p.5|Gym Book p.16|Food · Ringa (Herring)|Food · Egyptian Goulash Pastry|Food · Mumbar
+4,ar,retrieval,ايه القيم الغذائية للفول المدمس؟,Food · Ful Medames,hybrid,0,0,Food · Ringa (Herring)|Food · Mujaddara|Food · Egyptian Ghee|Food · Mumbar|Food · Fiteer Meshaltet
 5,en,retrieval,How much protein is in boiled eggs?,Food · Boiled Eggs,bm25,1,1,"Food · Boiled Eggs|Food · Shakshuka, 2 eggs|Gym Book p.148|Food · Scrambled Eggs with Tomatoes|Food · Boiled Corn"
 5,en,retrieval,How much protein is in boiled eggs?,Food · Boiled Eggs,hybrid,1,1,"Food · Boiled Eggs|Food · Shakshuka, 2 eggs|Food · Scrambled Eggs with Tomatoes|Food · Shakshouka|Food · Egg White Omelet with Vegetables"
 6,ar,retrieval,كام بروتين في البيض المسلوق؟,Food · Boiled Eggs,bm25,0,0,
-6,ar,retrieval,كام بروتين في البيض المسلوق؟,Food · Boiled Eggs,hybrid,1,1,"Food · Boiled Eggs|Food · Scrambled Eggs with Tomatoes|Food · Eggah|Food · Vegetable Eggah|Food · Shakshuka, 2 eggs"
+6,ar,retrieval,كام بروتين في البيض المسلوق؟,Food · Boiled Eggs,hybrid,1,2,Food · Scrambled Eggs with Tomatoes|Food · Boiled Eggs|Food · Eggah|Food · Vegetable Eggah|Food · Egg White Omelet with Vegetables
 7,en,retrieval,What is in cooked lentils plain?,Food · Cooked Lentils (plain),bm25,1,1,Food · Cooked Lentils (plain)|Food · Cooked Fava Beans (plain)|Food · Cooked Chickpeas (plain)|Food · Plain Boiled Rice|Food · Plain White Pasta
-7,en,retrieval,What is in cooked lentils plain?,Food · Cooked Lentils (plain),hybrid,1,1,Food · Cooked Lentils (plain)|Food · Brown Lentils|Recipe · Mujaddara|Food · Cooked Chickpeas (plain)|Recipe · Red Lentil Soup
+7,en,retrieval,What is in cooked lentils plain?,Food · Cooked Lentils (plain),hybrid,1,1,Food · Cooked Lentils (plain)|Food · Brown Lentils|Food · Cooked Chickpeas (plain)|Recipe · Mujaddara|Food · Yellow Lentils
 8,ar,retrieval,ايه القيم الغذائية للعدس المسلوق؟,Food · Cooked Lentils (plain),bm25,0,0,
-8,ar,retrieval,ايه القيم الغذائية للعدس المسلوق؟,Food · Cooked Lentils (plain),hybrid,0,0,Gym Book p.5|Food · Egyptian Goulash Pastry|Food · Mujaddara|Food · Goulash|Food · Stuffed Pigeon (Hamam Mahshi)
+8,ar,retrieval,ايه القيم الغذائية للعدس المسلوق؟,Food · Cooked Lentils (plain),hybrid,0,0,Food · Mujaddara|Food · Goulash|Food · Ringa (Herring)|Food · Stuffed Pigeon (Hamam Mahshi)|Food · Mumbar
 9,en,retrieval,How many calories in cooked brown rice?,Food · Brown Rice (cooked),bm25,1,1,Food · Brown Rice (cooked)|Food · Brown Rice|Recipe · Mujaddara|Food · Rice with Vermicelli|Food · Rice with Chickpeas
-9,en,retrieval,How many calories in cooked brown rice?,Food · Brown Rice (cooked),hybrid,1,1,Food · Brown Rice (cooked)|Food · Brown Rice|Food · Plain Boiled Rice|Food · Rice with Tomato Sauce|Food · Rice with Vermicelli
+9,en,retrieval,How many calories in cooked brown rice?,Food · Brown Rice (cooked),hybrid,1,1,Food · Brown Rice (cooked)|Food · Brown Rice|Food · Plain Boiled Rice|Food · Rice with Vermicelli|Food · Roz Bel Kholkhas (Rice with Spinach)
 10,ar,retrieval,كام سعره في الرز البني المطبوخ؟,Food · Brown Rice (cooked),bm25,0,0,
-10,ar,retrieval,كام سعره في الرز البني المطبوخ؟,Food · Brown Rice (cooked),hybrid,0,0,Food · Plain Boiled Rice|Food · Stuffed Rice (Mahshi Base)|Food · Fried Rice|Food · Basmati Rice|Food · Rice with Lentils
+10,ar,retrieval,كام سعره في الرز البني المطبوخ؟,Food · Brown Rice (cooked),hybrid,0,0,Food · Stuffed Rice (Mahshi Base)|Food · Basmati Rice|Food · Plain Boiled Rice|Food · Rice with Lentils|Food · Brown Rice
 11,en,retrieval,How much fiber in banana?,Food · Banana,bm25,1,2,Food · Smoothie (Banana Milk)|Food · Banana|Food · Banana Pancakes|Gym Book p.148|Gym Book p.22
-11,en,retrieval,How much fiber in banana?,Food · Banana,hybrid,1,2,Food · Smoothie (Banana Milk)|Food · Banana|Food · Banana Pancakes|Food · Dates|Food · Brown Rice
+11,en,retrieval,How much fiber in banana?,Food · Banana,hybrid,1,2,Food · Smoothie (Banana Milk)|Food · Banana|Food · Brown Rice|Food · Dates|Food · Sobia
 12,ar,retrieval,الموز فيه كام ألياف؟,Food · Banana,bm25,0,0,
 12,ar,retrieval,الموز فيه كام ألياف؟,Food · Banana,hybrid,1,1,Food · Banana|Food · Smoothie (Banana Milk)|Food · Sobia|Food · Guava Juice|Food · Stuffed Grape Leaves
 13,en,retrieval,What is the protein in Greek yogurt?,Food · Greek Yogurt,bm25,1,1,Food · Greek Yogurt|Food · Plain Low-fat Yogurt|Food · Zabadi (Yogurt)|Food · Cucumber Yogurt Salad|Food · Yogurt with Honey
-13,en,retrieval,What is the protein in Greek yogurt?,Food · Greek Yogurt,hybrid,1,1,Food · Greek Yogurt|Food · Zabadi (Yogurt)|Food · Plain Low-fat Yogurt|Food · Yogurt with Honey|Food · Labneh
+13,en,retrieval,What is the protein in Greek yogurt?,Food · Greek Yogurt,hybrid,1,1,Food · Greek Yogurt|Food · Zabadi (Yogurt)|Food · Plain Low-fat Yogurt|Food · Labneh|Food · Yogurt with Honey
 14,ar,retrieval,الزبادي اليوناني فيه كام بروتين؟,Food · Greek Yogurt,bm25,0,0,
-14,ar,retrieval,الزبادي اليوناني فيه كام بروتين؟,Food · Greek Yogurt,hybrid,1,1,Food · Greek Yogurt|Food · Egyptian Vermicelli|Food · Boiled Macaroni|Food · Egyptian Feta Cheese|Food · Fiteer Meshaltet
+14,ar,retrieval,الزبادي اليوناني فيه كام بروتين؟,Food · Greek Yogurt,hybrid,1,3,Food · Egyptian Vermicelli|Food · Baba Ghanoush|Food · Greek Yogurt|Food · Fiteer Meshaltet|Food · Egyptian Feta Cheese
 15,en,retrieval,How much fat in olive oil?,Food · Olive Oil,bm25,1,1,Food · Olive Oil|Food · Ful Medames with Olive Oil|Food · Dukkah with Bread and Oil|Food · Labneh|Food · Ful Medames
 15,en,retrieval,How much fat in olive oil?,Food · Olive Oil,hybrid,1,1,Food · Olive Oil|Food · Ful Medames with Olive Oil|Food · Dukkah with Bread and Oil|Food · Labneh|Food · Ful Medames
 16,ar,retrieval,زيت الزيتون فيه كام دهون؟,Food · Olive Oil,bm25,0,0,
-16,ar,retrieval,زيت الزيتون فيه كام دهون؟,Food · Olive Oil,hybrid,1,2,Food · Ful Medames with Olive Oil|Food · Olive Oil|Food · Vegetable Oil|Recipe · Ful Medames|Food · Dukkah with Bread and Oil
+16,ar,retrieval,زيت الزيتون فيه كام دهون؟,Food · Olive Oil,hybrid,1,3,Food · Ful Medames with Olive Oil|Food · Vegetable Oil|Food · Olive Oil|Food · Dukkah with Bread and Oil|Food · Eggah
 17,en,retrieval,How do I perform a bodyweight squat?,Exercise · Bodyweight Squat,bm25,1,2,Gym Book p.6|Exercise · Bodyweight Squat|Gym Book p.23|Gym Book p.4|Gym Book p.4
 17,en,retrieval,How do I perform a bodyweight squat?,Exercise · Bodyweight Squat,hybrid,1,1,Exercise · Bodyweight Squat|Exercise · Freehand Jump Squat|Gym Book p.6|Exercise · Weighted Jump Squat|Exercise · Chair Squat
 18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,bm25,0,0,
-18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,hybrid,0,0,Gym Book p.141|Gym Book p.144|Gym Book p.30|Exercise · Incline Push-up|Gym Book p.35
+18,ar,retrieval,ازاي اعمل سكوات بوزن الجسم؟,Exercise · Bodyweight Squat,hybrid,0,0,Gym Book p.141|Gym Book p.30|Gym Book p.144|Gym Book p.35|Gym Book p.21
 19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,bm25,1,1,Exercise · Barbell Bench Press|Gym Book p.147|Gym Book p.145|Exercise · Decline Bench Press|Plan day · Chest and Arms
-19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,hybrid,1,2,Gym Book p.147|Exercise · Barbell Bench Press|Gym Book p.145|Exercise · Decline Bench Press|Gym Book p.148
+19,en,retrieval,Explain barbell bench press form,Exercise · Barbell Bench Press,hybrid,1,3,Gym Book p.147|Gym Book p.145|Exercise · Barbell Bench Press|Exercise · Decline Bench Press|Gym Book p.148
 20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,bm25,0,0,
-20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,hybrid,0,0,Gym Book p.35|Gym Book p.13|Gym Book p.34|Gym Book p.84|Gym Book p.12
+20,ar,retrieval,ازاي اعمل بنش بالبار صح؟,Exercise · Barbell Bench Press,hybrid,0,0,Gym Book p.35|Gym Book p.13|Gym Book p.34|Gym Book p.84|Gym Book p.45
 21,en,retrieval,How do I hold a plank?,Exercise · Plank,bm25,1,1,Exercise · Plank|Exercise · Side Plank|Gym Book p.6|Gym Book p.23|Exercise · Push Up to Side Plank
 21,en,retrieval,How do I hold a plank?,Exercise · Plank,hybrid,1,2,Exercise · Side Plank|Exercise · Plank|Exercise · Push Up to Side Plank|Gym Book p.6|Exercise · Standing Cable Wood Chop
 22,ar,retrieval,ازاي اعمل بلانك؟,Exercise · Plank,bm25,0,0,
-22,ar,retrieval,ازاي اعمل بلانك؟,Exercise · Plank,hybrid,0,0,Gym Book p.35|Gym Book p.13|Exercise · Zottman Preacher Curl|Gym Book p.15|Gym Book p.12
+22,ar,retrieval,ازاي اعمل بلانك؟,Exercise · Plank,hybrid,0,0,Gym Book p.35|Gym Book p.13|Exercise · Zottman Preacher Curl|Gym Book p.15|Gym Book p.14
 23,en,retrieval,How do I do a wall slide?,Exercise · Wall Slide,bm25,1,1,Exercise · Wall Slide|Gym Book p.6|Gym Book p.4|Gym Book p.23|Gym Book p.4
-23,en,retrieval,How do I do a wall slide?,Exercise · Wall Slide,hybrid,1,1,Exercise · Wall Slide|Exercise · Bent Over One-Arm Long Bar Row|Exercise · Bent Over Two-Arm Long Bar Row|Exercise · Barbell Ab Rollout - On Knees|Gym Book p.6
+23,en,retrieval,How do I do a wall slide?,Exercise · Wall Slide,hybrid,1,1,Exercise · Wall Slide|Exercise · Bent Over One-Arm Long Bar Row|Exercise · Bent Over Two-Arm Long Bar Row|Exercise · Barbell Ab Rollout - On Knees|Exercise · Squat with Plate Movers
 24,ar,retrieval,ازاي اعمل وال سلايد؟,Exercise · Wall Slide,bm25,0,0,
-24,ar,retrieval,ازاي اعمل وال سلايد؟,Exercise · Wall Slide,hybrid,0,0,Food · Fesikh Salad|Food · Tabbouleh Salad|Food · Salata Baladi|Food · Green Salad|Food · Cooked Chickpeas (plain)
+24,ar,retrieval,ازاي اعمل وال سلايد؟,Exercise · Wall Slide,hybrid,0,0,Food · Cooked Chickpeas (plain)|Food · Green Salad|Food · Salata Baladi|Exercise · Dumbbell Squat To A Bench|Food · Spinach (cooked)
 25,en,retrieval,Explain Romanian deadlift technique,Exercise · Romanian Deadlift,bm25,1,1,Exercise · Romanian Deadlift|Volume · Legs|Plan day · Legs|Plan day · Lower Body Day 1|Plan day · Leg Day 1
 25,en,retrieval,Explain Romanian deadlift technique,Exercise · Romanian Deadlift,hybrid,1,1,Exercise · Romanian Deadlift|Exercise · Deadlift|Exercise · Leverage Deadlift|Plan day · Full Body A|Gym Book p.139
 26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,bm25,0,0,
-26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,hybrid,0,0,Gym Book p.35|Gym Book p.16|Gym Book p.14|Plan day · Lower Body Day 1|Plan day · Leg Day 1
+26,ar,retrieval,ازاي اعمل رومانين ديدليفت؟,Exercise · Romanian Deadlift,hybrid,0,0,Gym Book p.35|Gym Book p.13|Gym Book p.45|Gym Book p.111|Gym Book p.109
 27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,bm25,1,1,Exercise · Lateral Raises|Plan day · Shoulders|Plan day · Back and Shoulders|Plan day · Shoulder Day|Volume · Shoulders
-27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,hybrid,1,1,Exercise · Lateral Raises|Exercise · Front Raises|Exercise · Calf Raises|Plan day · Shoulders|Gym Book p.141
+27,en,retrieval,How do lateral raises work?,Exercise · Lateral Raises,hybrid,1,1,Exercise · Lateral Raises|Exercise · Calf Raises|Exercise · Front Raises|Exercise · Dumbbell Step Ups|Plan day · Shoulders
 28,ar,retrieval,ازاي اعمل الرفرفة الجانبية؟,Exercise · Lateral Raises,bm25,0,0,
-28,ar,retrieval,ازاي اعمل الرفرفة الجانبية؟,Exercise · Lateral Raises,hybrid,0,0,Exercise · See-Saw Press (Alternating Side Press)|Exercise · Wide-Grip Pulldown Behind The Neck|Exercise · Bent Over Low-Pulley Side Lateral|Exercise · Barbell Side Bend|Exercise · V-Bar Pulldown
+28,ar,retrieval,ازاي اعمل الرفرفة الجانبية؟,Exercise · Lateral Raises,hybrid,0,0,Exercise · Wide-Grip Pulldown Behind The Neck|Exercise · See-Saw Press (Alternating Side Press)|Exercise · Bent Over Low-Pulley Side Lateral|Exercise · V-Bar Pulldown|Exercise · Barbell Side Bend
 29,en,retrieval,What is the Full Body workout split?,Split · Full Body,bm25,1,1,Split · Full Body|Split · Full Body 2|Plan day · Full Body C|Gym Book p.12|Gym Book p.12
 29,en,retrieval,What is the Full Body workout split?,Split · Full Body,hybrid,1,1,Split · Full Body|Split · Full Body 2|Split · 5 Day Split|Split · Bro Split|Split · Arnold Split
 30,ar,retrieval,يعني ايه تقسيمة فول بادي؟,Split · Full Body,bm25,0,0,
-30,ar,retrieval,يعني ايه تقسيمة فول بادي؟,Split · Full Body,hybrid,1,3,Gym Book p.21|Split · Bro Split|Split · Full Body|Split · Upper Lower 2|Split · Upper Lower
+30,ar,retrieval,يعني ايه تقسيمة فول بادي؟,Split · Full Body,hybrid,0,0,Gym Book p.21|Split · Upper Lower 2|Split · Bro Split|Split · PHUL|Gym Book p.35
 31,en,retrieval,Explain Push Pull Legs split,Split · Push Pull Legs,bm25,1,1,Split · Push Pull Legs|Plan day · Leg Day 2|Plan day · Pull Day 1|Plan day · Push Day 1|Plan day · Push Day 2
-31,en,retrieval,Explain Push Pull Legs split,Split · Push Pull Legs,hybrid,1,1,Split · Push Pull Legs|Gym Book p.139|Exercise · Leg Press|Exercise · Full Range-Of-Motion Lat Pulldown|Exercise · Snatch Pull
+31,en,retrieval,Explain Push Pull Legs split,Split · Push Pull Legs,hybrid,1,1,Split · Push Pull Legs|Gym Book p.139|Exercise · Leg Press|Exercise · Full Range-Of-Motion Lat Pulldown|Exercise · Pullups
 32,ar,retrieval,اشرح تقسيمة بوش بول ليجز,Split · Push Pull Legs,bm25,0,0,
-32,ar,retrieval,اشرح تقسيمة بوش بول ليجز,Split · Push Pull Legs,hybrid,0,0,Exercise · Jefferson Squats|Gym Book p.14|Gym Book p.13|Gym Book p.15|Split · PHUL
+32,ar,retrieval,اشرح تقسيمة بوش بول ليجز,Split · Push Pull Legs,hybrid,0,0,Exercise · Jefferson Squats|Food · Brown Rice|Split · PHUL|Food · Plain Boiled Rice|Gym Book p.13
 33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,bm25,1,1,Intensity · High Intensity|Gym Book p.33|Gym Book p.33|Intensity · Moderate Intensity|Intensity · Low Intensity
-33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,hybrid,1,1,Intensity · High Intensity|Intensity · Moderate Intensity|Intensity · Very High Intensity|Intensity · Low Intensity|Gym Book p.31
+33,en,retrieval,What is high intensity rest and reps?,Intensity · High Intensity,hybrid,1,1,Intensity · High Intensity|Intensity · Moderate Intensity|Intensity · Very High Intensity|Gym Book p.31|Intensity · HIIT Style
 34,ar,retrieval,ايه عدد العدات والراحة في الشدة العالية؟,Intensity · High Intensity,bm25,0,0,
-34,ar,retrieval,ايه عدد العدات والراحة في الشدة العالية؟,Intensity · High Intensity,hybrid,0,0,Gym Book p.47|Gym Book p.31|Gym Book p.32|Exercise · Towel Door Row|Gym Book p.69
+34,ar,retrieval,ايه عدد العدات والراحة في الشدة العالية؟,Intensity · High Intensity,hybrid,0,0,Gym Book p.47|Gym Book p.32|Gym Book p.31|Gym Book p.57|Gym Book p.37
 35,en,retrieval,What is weekly chest volume?,Volume · Chest,bm25,1,2,Split · Push Pull Legs|Volume · Chest|Split · Full Body 2|Split · Arnold Split|Split · 5 Day Split
-35,en,retrieval,What is weekly chest volume?,Volume · Chest,hybrid,1,1,Volume · Chest|Volume · Arms|Volume · Shoulders|Volume · Core|Volume · Back
+35,en,retrieval,What is weekly chest volume?,Volume · Chest,hybrid,1,1,Volume · Chest|Volume · Arms|Volume · Shoulders|Volume · Core|Volume · Legs
 36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,bm25,0,0,
-36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,hybrid,1,5,Volume · Arms|Volume · Back|Volume · Legs|Volume · Core|Volume · Chest
+36,ar,retrieval,كام مجموعة صدر في الأسبوع حسب جدول الحجم؟,Volume · Chest,hybrid,0,0,Volume · Arms|Volume · Back|Volume · Legs|Volume · Core|Gym Book p.125
 37,en,retrieval,What does the Gym Book say about warming up?,Gym Book p.32|Gym Book p.34|Gym Book p.36,bm25,0,0,Gym Book p.31|Gym Book p.39|Gym Book p.8|Gym Book p.12|Gym Book p.18
-37,en,retrieval,What does the Gym Book say about warming up?,Gym Book p.32|Gym Book p.34|Gym Book p.36,hybrid,0,0,Gym Book p.38|Gym Book p.31|Gym Book p.41|Gym Book p.39|Gym Book p.96
+37,en,retrieval,What does the Gym Book say about warming up?,Gym Book p.32|Gym Book p.34|Gym Book p.36,hybrid,0,0,Gym Book p.38|Gym Book p.31|Gym Book p.41|Gym Book p.39|Gym Book p.64
 38,ar,retrieval,الكتاب بيقول ايه عن التسخين قبل التمرين؟,Gym Book p.32|Gym Book p.34|Gym Book p.36,bm25,0,0,
-38,ar,retrieval,الكتاب بيقول ايه عن التسخين قبل التمرين؟,Gym Book p.32|Gym Book p.34|Gym Book p.36,hybrid,1,4,Gym Book p.5|Gym Book p.5|Gym Book p.27|Gym Book p.34|Gym Book p.27
+38,ar,retrieval,الكتاب بيقول ايه عن التسخين قبل التمرين؟,Gym Book p.32|Gym Book p.34|Gym Book p.36,hybrid,1,3,Gym Book p.5|Gym Book p.5|Gym Book p.34|Gym Book p.37|Gym Book p.27
 39,en,retrieval,What is progressive overload in the Gym Book?,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,bm25,1,1,Gym Book p.27|Gym Book p.22|Gym Book p.31|Gym Book p.21|Gym Book p.23
-39,en,retrieval,What is progressive overload in the Gym Book?,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,hybrid,1,1,Gym Book p.27|Gym Book p.38|Gym Book p.22|Gym Book p.96|Gym Book p.31
+39,en,retrieval,What is progressive overload in the Gym Book?,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,hybrid,1,1,Gym Book p.27|Gym Book p.96|Gym Book p.22|Gym Book p.116|Gym Book p.31
 40,ar,retrieval,اشرح الزيادة التدريجية في الحمل من الكتاب,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,bm25,0,0,
-40,ar,retrieval,اشرح الزيادة التدريجية في الحمل من الكتاب,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,hybrid,0,0,Gym Book p.13|Gym Book p.5|Gym Book p.15|Gym Book p.2|Gym Book p.14
+40,ar,retrieval,اشرح الزيادة التدريجية في الحمل من الكتاب,Gym Book p.22|Gym Book p.23|Gym Book p.27|Gym Book p.31,hybrid,0,0,Gym Book p.2|Gym Book p.13|Gym Book p.5|Gym Book p.7|Gym Book p.3

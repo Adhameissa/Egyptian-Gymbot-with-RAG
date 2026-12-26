@@ -215,7 +215,9 @@ class SmartEngine(Engine):
             hits = self._hybrid_index.search(query, 'hybrid', k, allowed)
             self.retrieval_mode = 'hybrid'
             return hits
-        except (ImportError, OSError, ValueError, RuntimeError) as exc:
+        except Exception as exc:
+            # ONNX Runtime exposes several native exception types. Retrieval
+            # remains usable through BM25 if the optional encoder cannot load.
             self._semantic_failed = True
             self.retrieval_mode = 'bm25'
             self.retrieval_note = f'Multilingual model unavailable locally ({type(exc).__name__}); using BM25.'
