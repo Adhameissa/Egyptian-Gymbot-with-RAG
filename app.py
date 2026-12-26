@@ -10,7 +10,7 @@ st.set_page_config(page_title="GymBot Egypt", page_icon="💪", layout="wide")
 st.markdown("<style>.block-container{max-width:1100px}[data-testid=stMetric]{border:1px solid #8884;border-radius:12px;padding:12px}</style>", unsafe_allow_html=True)
 engine = st.cache_resource(Engine)()
 SHOW = ["Food", "Servings", "Serving size", "kcal", "Protein g", "Carbs g", "Fat g", "Fiber g"]
-TRAIN_SHOW = ["Exercise", "Muscle", "Equipment", "Sets", "Reps", "Rest s", "Tempo", "How"]
+TRAIN_SHOW = ["Exercise", "Muscle", "Pattern", "Equipment", "Sets", "Reps", "Rest s", "Effort", "Tempo", "How"]
 
 def signature(profile):
     body = dict(profile)
@@ -130,15 +130,24 @@ if view == "🍽️ Meals":
 if view == "🏋️ Training":
     training = st.session_state.training
     st.subheader(training["split"])
-    schedules = {2: "Mon, Thu", 3: "Mon, Wed, Fri", 4: "Mon, Tue, Thu, Fri",
-                 5: "Mon, Tue, Wed, Fri, Sat", 6: "Mon, Tue, Wed, Thu, Fri, Sat"}
-    st.caption("Example schedule · " + schedules[p["days"]] + ". Move days to suit recovery.")
+    st.caption("Example schedule · " + ", ".join(training["weekdays"]) +
+               ". Days follow the plan below. Move them to suit recovery.")
     st.caption("For general health, adults can also build toward regular aerobic activity. "
                "Start at a manageable level and increase gradually.")
-    st.caption(f"{training['intensity']} · {training['style']} · {training['sets']} sets · {training['reps']} reps · rest {training['rest']} s · tempo {training['tempo']}")
+    st.caption(f"{training['intensity']} · {training['style']} · Working sets are allocated per exercise. See each row for reps and rest.")
     for note in training["notes"]:
         st.write(note)
     st.dataframe(pd.DataFrame(training["volume"])[["Muscle", "Sets", "Target"]], hide_index=True, width="stretch")
+    with st.expander("Weekly set distribution"):
+        distribution = pd.DataFrame([
+            {"Muscle": row["Muscle"], "Day": f"Day {i}", "Sets": row["Sets"]}
+            for i, day in enumerate(training["days"], 1) for row in day["rows"]
+        ])
+        if not distribution.empty:
+            table = distribution.pivot_table(index="Muscle", columns="Day", values="Sets",
+                                             aggfunc="sum", fill_value=0)
+            table["Weekly total"] = table.sum(axis=1)
+            st.dataframe(table, width="stretch")
     export_rows = []
     for day in training["days"]:
         with st.expander(day["title"], expanded=day is training["days"][0]):

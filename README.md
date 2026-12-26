@@ -20,7 +20,7 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 ## ✨ Features
 
 - Calculate daily calorie, protein, carbohydrate, fat, and fiber targets from a profile.
-- Build weekly training plans using split, intensity, frequency, and volume tables. Goals, experience, equipment, and sore areas influence the plan.
+- Build weekly training plans with two working sets per exercise, distributed across eligible sessions and complementary movement patterns. Goals, experience, equipment, and sore areas influence the plan.
 - Generate Egyptian meal plans with dietary filters inferred from food names and descriptions.
 - Swap foods, shuffle a day or week, and download meal, shopping, and training CSVs.
 - Ask about foods, exercises, splits, intensity, the Gym Book, or the current plan. Split aliases such as PPL and Arnold resolve to their matching plans.
@@ -29,7 +29,7 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 - Look up food definitions and bare catalog names, with common spellings in `data/food_glossary.csv`. A small spelling correction handles clear single-word matches. Broad food categories prompt for a specific preparation.
 - Route pain, allergy and crash-diet questions before retrieval. Unsupported questions receive a data-not-found response.
 - Use optional multilingual embeddings with BM25 rank fusion for general retrieval, and optional structured LangChain extraction for nutrition questions.
-- Order compound movements before isolation and core work.
+- Order compound movements before isolation and core work. View weekly sets by day, exercise patterns, rest and effort in Training.
 
 ## 🛠️ Technologies Used
 
@@ -93,7 +93,8 @@ python -m streamlit run app.py
 
 ## 📸 Demo
 
-The following screenshots were captured from the running Streamlit app using the default home profile.
+The screenshots were captured from the running Streamlit app. Meals use the
+default home profile. Training and chat use a four-day intermediate gym profile.
 
 ### Meal planning
 
@@ -109,8 +110,8 @@ The following screenshots were captured from the running Streamlit app using the
 
 ## 📈 Results
 
-The planner uses a 33-entry starter exercise list with explicit instructions,
-conservative weekly direct-set caps and minimum rest periods. See the
+The planner uses a 62-entry curated exercise list with movement patterns,
+two-set working blocks, weekly direct-set budgets and rest periods. See the
 [planning policy](docs/planning-policy.md) for assumptions, evidence and limits.
 Personalized plans are withheld for minors and users reporting relevant medical
 conditions. Independent professional review is needed before public deployment.
@@ -134,12 +135,13 @@ python simulate_chat.py
 python test_scenarios.py
 python test_reported_cases.py
 python test_production_plans.py
+python test_training_distribution.py
 python test_llm_intent.py
 python evaluate_retrieval.py
 python evaluate_retrieval.py --expanded
 ```
 
-`test_engine.py` checks targets, equipment, volume caps, diet tags, and search routing. `test_fixes.py` covers safety and chat regressions. `simulate_chat.py` prints sample conversations. `test_scenarios.py` covers split aliases, source retrieval, profile constraints, and plan balance. `test_production_plans.py` checks 45 planning combinations. `test_llm_intent.py` tests the optional model integration with a mock provider.
+`test_engine.py` checks targets, equipment, volume caps, diet tags, and search routing. `test_fixes.py` covers safety and chat regressions. `simulate_chat.py` prints sample conversations. `test_scenarios.py` covers split aliases, source retrieval, profile constraints, and plan balance. `test_production_plans.py` checks 45 planning combinations. `test_training_distribution.py` checks 90 combinations of split, equipment and experience. `test_llm_intent.py` tests the optional model integration with a mock provider.
 
 For a browser smoke test, install the development dependency and Chromium, then run the test. It starts and stops its own Streamlit server and checks navigation, chat, downloads and restricted profiles.
 
@@ -167,7 +169,7 @@ Tips Hindawi is the internships department of [Edrak for Ai](https://edrak4ai.co
 
 ## Data and Planning
 
-CSV files in `data/` supply the planning data. `food.csv`, `food_extra.csv`, and `food_web.csv` contain servings and macros. `exercises.csv`, `exercises_extra.csv`, and `exercises_web.csv` contain muscles, equipment, difficulty, and instructions. The workout split, plan day, intensity, volume, and frequency CSVs drive training plans. `recipes.csv` is searchable with foods, and `Gym Book.pdf` is chunked for search.
+CSV files in `data/` supply the planning data. `food.csv`, `food_extra.csv`, and `food_web.csv` contain servings and macros. `exercises.csv`, `exercises_extra.csv`, and `exercises_web.csv` contain muscles, equipment, difficulty, and instructions. Split and day tables define session focuses. `planner_exercises.csv` maps exercises to movement patterns, and the volume table bounds weekly sets. The intensity and frequency tables remain available for guidance and lookup. `recipes.csv` is searchable with foods, and `Gym Book.pdf` is chunked for search.
 
 The meal planner uses familiar combinations such as ful, eggs, cheese, and baladi bread for breakfast. Lunch and dinner pair a main dish with a staple and vegetables when the catalog permits. Portion sizes are adjusted against calorie, protein, fat, and fiber targets. The approach draws on the [WHO Eastern Mediterranean food habits paper](https://applications.emro.who.int/emhj/1006/10_6_2004_898_915.pdf), [urban Egyptian dietary pattern study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6964731/), and [OECD nutrition overview for Egypt](https://www.oecd.org/en/publications/policies-for-the-future-of-farming-and-food-in-egypt_cab0cefd-en/full-report/strengthening-food-security-and-nutrition-in-egypt_8c70f45d.html).
 
@@ -177,12 +179,13 @@ The [USDA SR Legacy download](https://fdc.nal.usda.gov/download-datasets/) suppl
 
 For nutrition questions, the optional LangChain client can extract a structured intent and quantities. The application validates food names and units and calculates values in Python. Direct handlers and the local fallback work without Groq. A configured provider receives the question, and general generation can also receive the saved plan and retrieved context.
 
-Workout prescriptions scale sets, reps, and rest from the intensity guide. Weekly sets stay within the volume table when available exercises allow it. The rationale draws on the [2026 ACSM resistance training review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/) and [WHO activity guidance](https://www.ncbi.nlm.nih.gov/sites/books/NBK566046/).
+Workout prescriptions distribute two working sets per exercise across eligible sessions and complementary patterns. Weekly sets stay within the volume table. See the [planning policy](docs/planning-policy.md) for the evidence, assumptions, and limitations.
 
 ## Project Structure
 
 - `app.py` contains the Streamlit profile, meal, training, and chat screens.
-- `src/engine.py` contains targets, meal and workout generation, catalog lookups, BM25 retrieval, and Gym Book indexing.
+- `src/engine.py` contains targets, meal generation, catalog lookups, BM25 retrieval, and Gym Book indexing.
+- `src/training_distribution.py` allocates working sets across sessions and movement patterns.
 - `src/smart.py` handles chat intent routing, split aliases, exercise filtering, and plan checks.
 - `data/` contains the editable CSV datasets and Gym Book PDF.
 

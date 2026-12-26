@@ -12,10 +12,6 @@ PLAN = r"\b(?:plan|routine|split|program|workout|ppl|phul|phat)\b|جدول|خط�
 ARABIC = {"كشري": "koshari", "فول": "ful medames", "ملوخية": "molokhia", "طعمية": "taameya", "رز": "rice", "أرز": "rice",
           "فراخ": "chicken", "بيض": "egg", "عدس": "lentil", "تفاح": "apple", "موز": "banana", "عيش": "aish baladi",
           "سكوات": "squat", "بنش": "bench press", "شكشوكة": "shakshuka"}
-AREAS = {"Knee": r"\b(?:squats?|lunges?|jumps?|hops?|step.?ups?|leg extensions?|leg press(?:es)?|hack squats?|pistols?|deadlifts?|cleans?|snatches?|jerks?|sprints?|burpees?)\b", "Lower back": r"deadlift|good morning|bent.?over|barbell row|barbell squat|back extension|sit.?up",
-         "Shoulder": r"overhead|shoulder press|military|upright row|dip|pike|snatch|behind the neck"}
-JUMP = r"jump|hop\b|plyo|bound|clap|sprint|burpee"
-HEAVY = r"deadlift|snatch|clean|jerk|barbell squat|good morning|max"
 FAMILIES = (
     ("pushup", r"\bpush[ -]?ups?\b"), ("squat", r"\bsquats?\b"),
     ("lunge", r"\blunges?\b"), ("deadlift", r"\bdeadlifts?\b"),
@@ -39,123 +35,6 @@ def family(name):
 
 
 class SmartEngine(Engine):
-    def _allowed(self, p):
-        rows = super()._allowed(p)
-        # The full catalog remains searchable. Plans use a smaller set with
-        # consistent instructions and known equipment requirements.
-        instructions = self.planner_exercises.set_index('exercise_name').instructions
-        rows = rows[rows.exercise_name.isin(instructions.index)].copy()
-        rows['instructions'] = rows.exercise_name.map(instructions)
-        names, limited = rows.exercise_name, self._limited(p)
-        block = [AREAS[a] for a in p.get("sore", [])]
-        if limited or p["weight"] / (p["height"] / 100) ** 2 >= 32:
-            block.append(JUMP)
-        if limited:
-            block.append(HEAVY)
-            rows = rows[rows.difficulty != "Advanced"]
-            names = rows.exercise_name
-        return rows[~names.str.contains("|".join(block), case=False)] if block else rows
-
-    def _limited(self, p):
-        return p["medical"] or p["age"] >= 60 or p["age"] < 16
-
-    def _intensity_row(self, level, goal):
-        if level == "Beginner" and goal == "Build muscle":
-            return self._named_intensity("Moderate Intensity")
-        return super()._intensity_row(level, goal)
-
-    def workouts(self, p, intensity=None, split=None):
-        limited = self._limited(p)
-        plan = super().workouts(p, None if limited else intensity, split)
-        allowed = self._allowed(p)
-        records = allowed.sort_values("exercise_type").to_dict("records")  # Compound first
-        used = {}
-
-        def pick(muscle, families, pattern=""):
-            options = [r for r in records if r["muscle_group"] == muscle and family(r["exercise_name"]) not in families
-                       and re.search(pattern, r["exercise_name"], re.I)]
-            return min(options, key=lambda r: used.get(r["exercise_name"], 0), default=None)
-
-        def line(r, base):
-            return {**base, "Exercise": r["exercise_name"], "Muscle": r["muscle_group"], "Equipment": r["equipment"],
-                    "Type": r["exercise_type"], "How": r["instructions"]}
-
-        base = {"Sets": plan["sets"], "Reps": plan["reps"], "Rest s": _num(plan["rest"]), "Tempo": plan["tempo"]}
-        ok = set(allowed.exercise_name)
-        for day in plan["days"]:
-            rows, seen = [], set()
-            for row in day["rows"]:
-                if row["Exercise"] not in ok or family(row["Exercise"]) in seen:
-                    r = pick(row["Muscle"], seen)
-                    if r is None:
-                        continue
-                    row = {**line(r, base), "Sets": row["Sets"]}
-                rows.append(row)
-                seen.add(family(row["Exercise"]))
-                used[row["Exercise"]] = used.get(row["Exercise"], 0) + 1
-            title = day["title"].lower()
-            full = re.search(r"total|full", title)
-            need = [("Legs", LEGS)] if full or re.search(r"lower|leg", title) else []
-            need += [("Chest", ""), ("Back", ""), ("Core", "")] if full else []
-            for muscle, pattern in need:
-                if any(r["Muscle"] == muscle and re.search(pattern, r["Exercise"], re.I) for r in rows):
-                    continue
-                r = pick(muscle, seen, pattern)
-                if r is None:
-                    plan["notes"].append(f"{day['title']}: no safe {muscle.lower()} move fits your equipment and limits.")
-                    continue
-                if len(rows) >= 7:
-                    muscles = [x["Muscle"] for x in rows]
-                    rows.pop(max(range(len(rows)), key=lambda i: (muscles.count(muscles[i]), i)))
-                rows.insert(0, line(r, base))
-                seen.add(family(r["exercise_name"]))
-            if limited:
-                for row in rows:
-                    row.update({"Sets": min(row["Sets"], 2), "Reps": "10-15", "Rest s": max(row["Rest s"], 90)})
-            for row in rows:
-                row['Sets'] = min(row['Sets'], 2 if p['level'] == 'Beginner' else 4)
-                row['Rest s'] = max(row['Rest s'], 120 if row['Type'] == 'Compound' else 60)
-            # Preserve the template order within each type, while placing
-            # multi-joint movements before isolation and core work.
-            day["rows"] = sorted(rows, key=lambda r: (
-                0 if r.get("Type", "").lower() == "compound" else 1,
-                1 if r["Muscle"] == "Core" else 0,
-            ))
-        # Conservative project caps count direct sets only. They are planning
-        # limits, not universal evidence-based prescriptions.
-        caps = {'Beginner': 8, 'Intermediate': 12, 'Advanced': 16}
-        cap = caps[p['level']]
-        for muscle in {r['Muscle'] for d in plan['days'] for r in d['rows']}:
-            muscle_cap = min(cap, self._volume_targets(p['level']).get(muscle, {}).get('max', cap))
-            spots = [r for d in plan['days'] for r in d['rows'] if r['Muscle'] == muscle]
-            while sum(r['Sets'] for r in spots) > muscle_cap:
-                row = max(spots, key=lambda r: (r['Sets'], r['Type'] != 'Compound'))
-                row['Sets'] -= 1
-                if row['Sets'] == 0:
-                    spots.remove(row)
-            for day in plan['days']:
-                day['rows'] = [r for r in day['rows'] if r['Sets'] > 0]
-        all_rows = [r for d in plan['days'] for r in d['rows']]
-        if all_rows:
-            plan['sets'] = max(r['Sets'] for r in all_rows)
-            rests = sorted({r['Rest s'] for r in all_rows})
-            plan['rest'] = str(rests[0]) if len(rests) == 1 else f'{rests[0]}-{rests[-1]}'
-        plan["volume"] = self._volume_report(plan["days"], p["level"])
-        plan['notes'].append('Rest and sets may vary by exercise. Start with manageable loads and increase gradually when repetitions remain controlled.')
-        if set(p['equipment']) == {'Bodyweight'}:
-            plan['notes'].append('Floor-based back work is limited. A suitable pulling setup can expand your options.')
-        plan["notes"] = [n for n in plan["notes"] if not n.startswith("Still under")]
-        if limited:
-            plan.update(intensity="Low Intensity", sets=2, reps="10-15", rest="90", style="Gentle")
-            plan["notes"].insert(0, "Gentle plan: no jumps or heavy barbell lifts. Get a doctor's clearance before starting.")
-        if p.get("sore"):
-            plan["notes"].insert(0, f"Moves that commonly load the {', '.join(p['sore']).lower()} were removed. This is not a rehab plan.")
-        short = [row["Muscle"] for row in plan["volume"] if row["Sets"] < row["Min"]]
-        if short:
-            plan["notes"].append("The available exercises and split leave weekly sets below target for "
-                                 + ", ".join(short) + ".")
-        return plan
-
     def answer(self, query, profile=None, week=None, training=None):
         q = normalize(query)
         arabic = bool(re.search(r'[\u0600-\u06ff]', q))

@@ -377,62 +377,11 @@ class Engine:
                 + sum((meal_kcal[i] / kcal - MEAL_SPECS[i][0]) ** 2 for i in range(4)))
 
     def workouts(self, p, intensity=None, split=None):
-        split = split or self._choose_split(p["days"], p["level"])
-        guide = self._named_intensity(intensity) if intensity else self._intensity_row(p["level"], p["goal"])
-        if intensity:
-            sets, rest, reps = self._explicit_prescription(guide)
-        else:
-            sets = self._sets_for(guide, p["level"], p["goal"])
-            rest = self._rest_for(guide, p["level"], p["goal"])
-            reps = self._reps_for(guide, p["goal"])
-        tempo = str(guide.get("tempo", ""))
-        template_name = {
-            "PHUL": "Upper Lower", "Upper Lower 2": "Upper Lower",
-            "PHAT": "Bro Split", "5 Day Split": "Bro Split", "Full Body 2": "Full Body",
-        }.get(split, split)
-        templates = self.plan_days[self.plan_days.split_name.astype(str) == template_name].copy()
-        templates["_day"] = pd.to_numeric(templates["day_number"], errors="coerce").fillna(0)
-        templates = templates.sort_values("_day")
-        allowed = self._allowed(p)
-        if template_name != split:
-            meta_note = f"{split} uses the {template_name} day template from the plan table because no dedicated day rows exist yet."
-        else:
-            meta_note = None
-        used = {}
-        days = []
-        for _, template in templates.head(p["days"]).iterrows():
-            days.append(self._day_from_template(template, allowed, used, sets, reps, rest, tempo))
-        while len(days) < p["days"]:
-            days.append(self._extra_day(days, allowed, used, sets, reps, rest, tempo, len(days) + 1))
-        self._fit_volume(days, p["level"], sets, allowed, used, reps, rest, tempo)
-        volume = self._volume_report(days, p["level"])
-        meta = self.splits[self.splits.workout_split.astype(str) == split]
-        focus = str(meta.iloc[0]["description"]) if len(meta) else split
-        notes = [focus]
-        if meta_note:
-            notes.append(meta_note)
-        if p["days"] >= 6 and p["level"] == "Beginner":
-            notes.append("Six training days is a lot while the movements are still new. Keep the load easy and take a rest day if a muscle is still sore.")
-        if p["days"] == 2:
-            notes.append("Two sessions cover the whole body. Weekly set targets for every muscle need more days.")
-        if intensity and "advanced" in str(guide.get("intensity_level", "")).lower() and p["level"] != "Advanced":
-            notes.append("This intensity row is marked for advanced lifters. The exercises still match your level and equipment.")
-        short = [row["Muscle"] for row in volume if row["Sets"] < row["Min"]]
-        if short and p["days"] > 2:
-            notes.append("Still under the weekly set target for " + ", ".join(short) + ". Sessions stay short enough to recover; add work there if you feel fine.")
-        description = str(guide.get("description", "")).strip()
-        if description:
-            notes.append(description)
-        freq = self._frequency_row(p["days"])
-        if freq is not None:
-            notes.append(f"Frequency table for {int(p['days'])} days: {freq['recommended_splits']}. {freq['recovery_needs']}. {freq['training_focus']}")
-        notes.append("When the top of the rep range feels steady, add a little load or one rep. Warm up 5–10 minutes and stop for pain, chest discomfort, or dizziness.")
-        return {
-            "split": split, "intensity": str(guide.get("intensity_guideline", "")),
-            "style": str(guide.get("training_style", "")), "tempo": tempo, "reps": reps,
-            "rest": str(guide.get("rest_between_sets", rest)), "sets": sets,
-            "notes": notes, "days": days, "volume": volume,
-        }
+        from .training_distribution import build_plan
+        return build_plan(self, p, intensity, split)
+
+    def _limited(self, p):
+        return p["medical"] or p["age"] >= 60 or p["age"] < 18
 
     def _frequency_row(self, days):
         nums = pd.to_numeric(self.frequency.days_per_week, errors="coerce")
@@ -474,6 +423,8 @@ class Engine:
         return sets, rest, str(guide.get("reps_range", "8-12"))
 
     def _intensity_row(self, level, goal):
+        if level == "Beginner" and goal == "Build muscle":
+            return self._named_intensity("Moderate Intensity")
         if level == "Beginner":
             name = "Low Intensity"
         elif level == "Advanced" and goal in {"Build muscle", "Lose weight"}:
@@ -695,9 +646,9 @@ class Engine:
                 names = [item["Food"] for _, items in day for item in items]
                 lines.append(f"Meals day {i}: {', '.join(names)}")
         if training:
-            lines.append(f"Training split: {training['split']} · {training['intensity']} · {training['reps']} reps · rest {training['rest']}s.")
+            lines.append(f"Training split: {training['split']} · {training['intensity']}.")
             for day in training["days"]:
-                moves = [f"{row['Exercise']} {row['Sets']}x{row['Reps']}" for row in day["rows"]]
+                moves = [f"{row['Exercise']} {row['Sets']}x{row['Reps']}, rest {row['Rest s']}s" for row in day["rows"]]
                 lines.append(f"{day['title']}: {', '.join(moves)}")
         return "\n".join(lines)
 
@@ -776,7 +727,7 @@ class Engine:
             intro,
             "",
             f"**{plan['split']}** · {plan['intensity']} · {plan['style']}",
-            f"{plan['sets']} sets · {plan['reps']} reps · rest {plan['rest']} s · tempo {plan['tempo']}",
+            "Working sets, repetitions and rest are shown for each exercise.",
             "",
         ]
         lines.extend(plan["notes"])
@@ -790,7 +741,8 @@ class Engine:
             if not day["rows"]:
                 lines.append("- No exercise matches this equipment and level.")
             for row in day["rows"]:
-                lines.append(f"- {row['Exercise']} ({row['Muscle']}, {row['Equipment']}): {row['Sets']} × {row['Reps']}, rest {row['Rest s']}s")
+                    effort = f", {row['Effort']}" if row.get('Effort') else ""
+                    lines.append(f"- {row['Exercise']} ({row['Muscle']}, {row['Equipment']}): {row['Sets']} × {row['Reps']}, rest {row['Rest s']}s{effort}")
             lines.append("")
         return "\n".join(lines).strip()
 

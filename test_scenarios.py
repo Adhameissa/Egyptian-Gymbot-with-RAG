@@ -107,7 +107,7 @@ check("knee filter removes common loaded moves", not any(knee_block.search(row["
 
 limited = engine.workouts(dict(profile, age=65, medical=True, level="Advanced", days=4, equipment=list(GYM_DEFAULT)))
 check("limited plan is gentle", limited["intensity"] == "Low Intensity" and all(
-    row["Sets"] <= 2 and row["Reps"] == "10-15" and row["Rest s"] >= 90
+    row["Sets"] <= 2 and row["Reps"] in {"10-15", "20–30 s"} and row["Rest s"] >= 90
     for day in limited["days"] for row in day["rows"]))
 
 arnold = engine.workouts(dict(profile, days=6), split="Arnold Split")
@@ -117,8 +117,8 @@ check("family matcher avoids Narrow substring false match", family("Narrow Stanc
 check("family matcher folds singular and plural push-ups", family("Push-up") == family("Push-ups"))
 for plan in (engine.workouts(dict(profile, days=6), split="Arnold Split"),
              engine.workouts(dict(profile, days=6), split="Push Pull Legs")):
-    check("no repeated movement families", all(
-        len({family(row["Exercise"]) for row in day["rows"]}) == len(day["rows"])
+    check("no repeated movement patterns", all(
+        len({row["Pattern"] for row in day["rows"]}) == len(day["rows"])
         for day in plan["days"]))
 
 print(f"passed {checks} scenarios")

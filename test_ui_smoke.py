@@ -57,6 +57,8 @@ def main():
                 assert download.value.suggested_filename == 'meal_plan.csv'
                 page.get_by_text('🏋️ Training', exact=True).click()
                 expect(page.get_by_text('Example schedule', exact=False).first).to_be_visible(timeout=30000)
+                page.get_by_text('Weekly set distribution', exact=True).click()
+                expect(page.get_by_text('Weekly set distribution', exact=True)).to_be_visible(timeout=30000)
                 with page.expect_download(timeout=30000) as download:
                     page.get_by_role('button', name='Download training (CSV)').click()
                 assert download.value.suggested_filename == 'training_plan.csv'

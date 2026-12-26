@@ -1,34 +1,63 @@
-exercise_name,instructions
-Bodyweight Squat,"Sit back and bend your knees to a comfortable depth. Stand up with control."
-Reverse Lunge,"Step back and lower only as far as comfortable. Push through the front foot to return."
-Glute Bridge,"Lie on your back with knees bent. Lift your hips without arching your back, then lower."
-Single Leg Glute Bridge,"From a bridge position, lift one foot. Raise and lower your hips with control."
-Push-ups,"Keep your body straight. Lower your chest toward the floor, then press up. Use a wall or stable incline if needed."
-Incline Push-Up,"Place hands on a stable elevated surface. Lower your chest toward it, then press away."
-Close-grip Incline Push-up,"Use a stable elevated surface and a comfortable close hand position. Lower and press away."
-Prone Y Raise,"Lie face down and raise your arms slightly in a Y shape. Lower slowly without shrugging."
-Wall Slide,"Stand against a wall and slide your arms upward within a comfortable range. Lower slowly."
-Pike Push-up,"From an inverted V position, bend your elbows to lower your head toward the floor. Press back up."
-Plank,"Support yourself on forearms and toes. Keep a straight trunk and breathe normally."
-Side Plank,"Support yourself on one forearm and the side of your feet. Lift your hips and breathe normally."
-Dead Bug,"Lie on your back with knees bent. Slowly extend opposite arm and leg while keeping your trunk steady."
-Barbell Bench Press,"With a stable bench and appropriate safeties or a spotter, lower the bar with control and press up."
-Dumbbell Bench Press,"Lie on a stable bench. Lower the dumbbells with control and press them up."
-Barbell Squat,"With suitable rack safeties, bend at the hips and knees to a comfortable depth, then stand."
-Romanian Deadlift,"Hinge at the hips with a slight knee bend. Keep the weight close and stand back up."
-Leg Press,"Set the seat so your hips stay supported. Bend your knees comfortably, then press the platform away without locking your knees."
-Lat Pulldown,"Pull the bar toward your upper chest with control. Return slowly without swinging."
-Seated Cable Row,"Sit tall and pull the handle toward your torso. Return slowly without rocking."
-Single-Arm Dumbbell Row,"Support your free hand on a stable surface. Pull the dumbbell toward your hip and lower with control."
-Bent Over Two-Dumbbell Row,"Hinge at your hips with a steady trunk. Pull the dumbbells toward your torso and lower slowly."
-Dumbbell Shoulder Press,"Press the dumbbells upward through a comfortable range. Lower them with control."
-Barbell Shoulder Press,"From a stable standing position, press the bar overhead without leaning back. Lower with control."
-Dumbbell Curl,"Bend your elbows to lift the dumbbells without swinging. Lower slowly."
-Tricep Pushdown,"Keep your upper arms steady and straighten your elbows against the cable. Return with control."
-Cable Crunch,"Kneel securely and curl your trunk toward your knees. Return slowly without pulling with your arms."
-Cable Chest Press,"Stand in a stable position and press the handles forward. Return with control."
-Cable Lateral Raise,"Raise the handle to a comfortable height with a slight elbow bend. Lower slowly."
-Leverage Chest Press,"Adjust the seat so handles are near chest height. Press forward and return slowly."
-Seated Leg Curl,"Adjust the machine to align with your knee joint. Bend your knees against the pad and return slowly."
-Seated Calf Raise,"Raise your heels through a comfortable range. Lower slowly while keeping your feet stable."
-Pull-ups,"From a secure bar, pull your body upward with control. Lower slowly and use assistance if needed."
+exercise_name,pattern,instructions
+Dumbbell Bench Press,chest_flat,Lie on a stable bench. Lower the dumbbells with control and press them up.
+Barbell Bench Press,chest_flat,"With a stable bench and appropriate safeties or a spotter, lower the bar with control and press up."
+Leverage Chest Press,chest_flat,Adjust the seat so handles are near chest height. Press forward and return slowly.
+Cable Chest Press,chest_flat,Stand in a stable position and press the handles forward. Return with control.
+Push-ups,chest_flat,"Keep your body straight. Lower your chest toward the floor, then press up. Use a wall or stable incline if needed."
+Incline Push-Up,chest_flat,"Place hands on a stable elevated surface. Lower your chest toward it, then press away."
+Leverage Incline Chest Press,chest_incline,Set the seat for a comfortable upward press. Press and return slowly.
+Incline Dumbbell Press,chest_incline,Use a stable inclined bench. Lower the dumbbells with control and press up.
+Smith Machine Incline Bench Press,chest_incline,Set a stable inclined bench and safeties. Lower the bar comfortably and press up.
+Incline Cable Chest Press,chest_incline,Use a stable stance and press the handles upward and forward with control.
+Dumbbell Flyes,chest_fly,"On a stable bench, open your arms with elbows slightly bent. Bring the weights together without forcing depth."
+Cable Crossover,chest_fly,Bring the cable handles together in front of your chest. Return slowly.
+Seated Cable Row,back_row,Sit tall and pull the handle toward your torso. Return slowly without rocking.
+Dumbbell Incline Row,back_row,Support your chest on a stable inclined bench and row the weights toward your torso.
+Bent Over Two-Dumbbell Row,back_row,Hinge at your hips with a steady trunk. Pull the dumbbells toward your torso and lower slowly.
+Barbell Row,back_row,Hinge at your hips and pull the bar toward your torso. Lower with control.
+Leverage Iso Row,back_row,Set the seat and pull the handles toward your torso. Return slowly.
+Lat Pulldown,back_vertical,Pull the bar toward your upper chest with control. Return slowly without swinging.
+Pull-ups,back_vertical,"From a secure bar, pull your body upward with control. Lower slowly and use assistance if needed."
+Close-Grip Front Lat Pulldown,back_vertical,Pull the handle toward your upper chest. Return slowly without leaning back.
+Single-Arm Dumbbell Row,back_lat_row,Support your free hand on a stable surface. Pull the dumbbell toward your hip and lower with control.
+Leverage High Row,back_lat_row,Adjust the seat and pull the handles down toward your torso. Return slowly.
+Prone Y Raise,back_scapular,Lie face down and raise your arms slightly in a Y shape. Lower slowly without shrugging.
+Leg Press,leg_squat,"Set the seat so your hips stay supported. Bend your knees comfortably, then press the platform away without locking your knees."
+Barbell Squat,leg_squat,"With suitable rack safeties, bend at the hips and knees to a comfortable depth, then stand."
+Dumbbell Squat,leg_squat,Hold dumbbells securely. Bend at hips and knees to a comfortable depth and stand.
+Bodyweight Squat,leg_squat,Sit back and bend your knees to a comfortable depth. Stand up with control.
+Hack Squat,leg_squat,Set the machine so your back is supported. Lower comfortably and press up with control.
+Romanian Deadlift,leg_hinge,Hinge at the hips with a slight knee bend. Keep the weight close and stand back up.
+Stiff-Legged Dumbbell Deadlift,leg_hinge,Hinge at the hips with a soft knee bend. Lower the weights close to your legs and stand up.
+Glute Bridge,leg_bridge,"Lie on your back with knees bent. Lift your hips without arching your back, then lower."
+Single Leg Glute Bridge,leg_bridge,"From a bridge position, lift one foot. Raise and lower your hips with control."
+Seated Leg Curl,leg_curl,Adjust the machine to align with your knee joint. Bend your knees against the pad and return slowly.
+Lying Leg Curls,leg_curl,Align your knees with the machine pivot. Curl the pad toward you and lower slowly.
+Leg Extensions,leg_extension,Align your knees with the machine pivot. Extend your knees comfortably and lower slowly.
+Reverse Lunge,leg_single,Step back and lower only as far as comfortable. Push through the front foot to return.
+Bulgarian Split Squat,leg_single,Use a stable support for the rear foot. Lower in a comfortable range and push through the front foot.
+Seated Calf Raise,leg_calf,Raise your heels through a comfortable range. Lower slowly while keeping your feet stable.
+Leg Press Calf Raise,leg_calf,Keep the platform secure and move through your ankles with control. Avoid locking your knees.
+Standing Dumbbell Calf Raise,leg_calf,Stand near a stable support. Raise and lower your heels slowly.
+Cable Lateral Raise,shoulder_lateral,Raise the handle to a comfortable height with a slight elbow bend. Lower slowly.
+Side Lateral Raise,shoulder_lateral,Raise your arms out to the sides to a comfortable height. Lower slowly.
+Reverse Flyes,shoulder_rear,Hinge forward with a steady trunk. Open your arms to the sides and lower slowly.
+Cable Rear Delt Fly,shoulder_rear,Pull the handles outward with a slight elbow bend. Return slowly.
+Dumbbell Shoulder Press,shoulder_press,Press the dumbbells upward through a comfortable range. Lower them with control.
+Barbell Shoulder Press,shoulder_press,"From a stable standing position, press the bar overhead without leaning back. Lower with control."
+Wall Slide,shoulder_control,Stand against a wall and slide your arms upward within a comfortable range. Lower slowly.
+Dumbbell Curl,biceps,Bend your elbows to lift the dumbbells without swinging. Lower slowly.
+Cable Curl,biceps,Curl the cable handle with steady upper arms. Lower slowly.
+Incline Dumbbell Curl,biceps,Sit on a stable inclined bench. Curl the dumbbells without swinging and lower slowly.
+Hammer Curl,biceps_neutral,Hold the dumbbells with palms facing inward. Curl without swinging and lower slowly.
+Tricep Pushdown,triceps,Keep your upper arms steady and straighten your elbows against the cable. Return with control.
+Close-grip Incline Push-up,triceps,Use a stable elevated surface and a comfortable close hand position. Lower and press away.
+Overhead Tricep Extension,triceps_overhead,Hold a dumbbell securely overhead. Bend and straighten your elbows within a comfortable range.
+Triceps Overhead Extension with Rope,triceps_overhead,Face away from the cable and extend your elbows overhead. Return slowly.
+Plank,core_stability,Support yourself on forearms and toes. Keep a straight trunk and breathe normally.
+Dead Bug,core_stability,Lie on your back with knees bent. Slowly extend opposite arm and leg while keeping your trunk steady.
+Cable Crunch,core_flexion,Kneel securely and curl your trunk toward your knees. Return slowly without pulling with your arms.
+Crunches,core_flexion,Lie on your back with knees bent. Curl your shoulders slightly off the floor and lower slowly.
+Side Plank,core_lateral,Support yourself on one forearm and the side of your feet. Lift your hips and breathe normally.
+Pike Push-up,shoulder_press,"From an inverted V position, bend your elbows through a comfortable range and press back up."
+Hands-Elevated Pike Push-up,shoulder_press,"Use a stable elevated surface for your hands. Hinge at the hips, bend your elbows comfortably and press back."
