@@ -1,0 +1,35 @@
+food_name,fdc_id,grams,usda_description,source
+Green Salad,170457,45,"Tomatoes, red, ripe, raw, year round average",https://fdc.nal.usda.gov/food-details/170457/nutrients
+Green Salad,168409,40,"Cucumber, with peel, raw",https://fdc.nal.usda.gov/food-details/168409/nutrients
+Green Salad,170000,15,"Onions, raw",https://fdc.nal.usda.gov/food-details/170000/nutrients
+Egyptian Salad,170457,65,"Tomatoes, red, ripe, raw, year round average",https://fdc.nal.usda.gov/food-details/170457/nutrients
+Egyptian Salad,168409,50,"Cucumber, with peel, raw",https://fdc.nal.usda.gov/food-details/168409/nutrients
+Egyptian Salad,170000,20,"Onions, raw",https://fdc.nal.usda.gov/food-details/170000/nutrients
+Egyptian Salad,167747,10,"Lemon juice, raw",https://fdc.nal.usda.gov/food-details/167747/nutrients
+Egyptian Salad,171413,5,"Oil, olive, salad or cooking",https://fdc.nal.usda.gov/food-details/171413/nutrients
+Beetroot Salad,168506,140,"Beets, cooked, boiled. drained, with salt",https://fdc.nal.usda.gov/food-details/168506/nutrients
+Beetroot Salad,167747,7,"Lemon juice, raw",https://fdc.nal.usda.gov/food-details/167747/nutrients
+Beetroot Salad,169230,3,"Garlic, raw",https://fdc.nal.usda.gov/food-details/169230/nutrients
+Lentil Salad,172421,120,"Lentils, mature seeds, cooked, boiled, without salt",https://fdc.nal.usda.gov/food-details/172421/nutrients
+Lentil Salad,170000,15,"Onions, raw",https://fdc.nal.usda.gov/food-details/170000/nutrients
+Lentil Salad,170416,5,"Parsley, fresh",https://fdc.nal.usda.gov/food-details/170416/nutrients
+Lentil Salad,167747,10,"Lemon juice, raw",https://fdc.nal.usda.gov/food-details/167747/nutrients
+Vegetable Soup,171583,150,"Soup, vegetable broth, ready to serve",https://fdc.nal.usda.gov/food-details/171583/nutrients
+Vegetable Soup,169339,30,"Carrots, cooked, boiled, drained, with salt",https://fdc.nal.usda.gov/food-details/169339/nutrients
+Vegetable Soup,169988,20,"Celery, raw",https://fdc.nal.usda.gov/food-details/169988/nutrients
+Cucumber Yogurt Salad,170886,75,"Yogurt, plain, low fat",https://fdc.nal.usda.gov/food-details/170886/nutrients
+Cucumber Yogurt Salad,168409,42,"Cucumber, with peel, raw",https://fdc.nal.usda.gov/food-details/168409/nutrients
+Cucumber Yogurt Salad,169230,3,"Garlic, raw",https://fdc.nal.usda.gov/food-details/169230/nutrients
+Red Pasta (Macarona Bel Salsa),169737,150,"Pasta, cooked, enriched, without added salt",https://fdc.nal.usda.gov/food-details/169737/nutrients
+Red Pasta (Macarona Bel Salsa),169074,45,"Tomato sauce, canned, no salt added",https://fdc.nal.usda.gov/food-details/169074/nutrients
+Red Pasta (Macarona Bel Salsa),171413,5,"Oil, olive, salad or cooking",https://fdc.nal.usda.gov/food-details/171413/nutrients
+Lentil with Rice and Onions,172421,120,"Lentils, mature seeds, cooked, boiled, without salt",https://fdc.nal.usda.gov/food-details/172421/nutrients
+Lentil with Rice and Onions,168878,150,"Rice, white, long-grain, regular, enriched, cooked",https://fdc.nal.usda.gov/food-details/168878/nutrients
+Lentil with Rice and Onions,170000,25,"Onions, raw",https://fdc.nal.usda.gov/food-details/170000/nutrients
+Lentil with Rice and Onions,171413,5,"Oil, olive, salad or cooking",https://fdc.nal.usda.gov/food-details/171413/nutrients
+Rice with Lentils,172421,80,"Lentils, mature seeds, cooked, boiled, without salt",https://fdc.nal.usda.gov/food-details/172421/nutrients
+Rice with Lentils,168878,115,"Rice, white, long-grain, regular, enriched, cooked",https://fdc.nal.usda.gov/food-details/168878/nutrients
+Rice with Lentils,171413,5,"Oil, olive, salad or cooking",https://fdc.nal.usda.gov/food-details/171413/nutrients
+Rice with Chickpeas,173757,45,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",https://fdc.nal.usda.gov/food-details/173757/nutrients
+Rice with Chickpeas,168878,150,"Rice, white, long-grain, regular, enriched, cooked",https://fdc.nal.usda.gov/food-details/168878/nutrients
+Rice with Chickpeas,171413,5,"Oil, olive, salad or cooking",https://fdc.nal.usda.gov/food-details/171413/nutrients

@@ -25,12 +25,17 @@ GYMBOT is a Streamlit fitness and nutrition assistant built around Egyptian food
 - Swap foods, shuffle a day or week, and download meal, shopping, and training CSVs.
 - Ask about foods, exercises, splits, intensity, the Gym Book, or the current plan. Split aliases such as PPL and Arnold resolve to their matching plans.
 - Keep chat history during the Streamlit session and show the sources used for answers.
+- Answer explicit nutrient quantities and food comparisons in Python, with comparable per-100-g values when portions are unspecified.
+- Route pain, allergy and crash-diet questions before retrieval. Unsupported questions receive a data-not-found response.
+- Use optional multilingual embeddings with BM25 rank fusion for general retrieval, and optional structured LangChain extraction for nutrition questions.
+- Order compound movements before isolation and core work.
 
 ## 🛠️ Technologies Used
 
 - Python and Streamlit for the application
 - pandas for loading and processing the datasets
 - BM25 retrieval through `rank-bm25` for relevant source rows and passages
+- Sentence Transformers with multilingual MiniLM embeddings and reciprocal-rank fusion
 - PyPDF2 for indexing the Gym Book
 - LangChain’s OpenAI-compatible client for optional Groq responses
 - python-dotenv for local configuration
@@ -44,6 +49,14 @@ git clone https://github.com/Adhameissa/Egyptian-Gymbot-with-RAG.git
 cd Egyptian-Gymbot-with-RAG
 python -m pip install -r requirements.txt
 ```
+
+For hybrid retrieval, download the multilingual model once into the local cache.
+
+```bash
+python -m src.hybrid --download
+```
+
+The default `GYMBOT_RETRIEVAL=auto` uses the cached model when available and falls back to BM25 when it is unavailable. Set `GYMBOT_RETRIEVAL=bm25` to force lexical retrieval. The first hybrid query builds the local document embeddings and can take longer.
 
 To enable Groq phrasing, create a `.env` file in the project root.
 
@@ -86,7 +99,11 @@ The following screenshots were captured from the running Streamlit app using the
 
 ## 📈 Results
 
-The current dataset indexes 265 foods, 487 exercises, training guides, recipes, and 187 Gym Book chunks. The local regression checks passed, including 10/10 scripted chat questions and 55 additional scenarios covering routing, profile limits, diet tags, and plan balance.
+The catalog includes foods, exercises, training guides, recipes, and Gym Book chunks. The local regression checks include 10 scripted chat questions, 55 scenarios and 10 reported-behavior cases.
+
+### Retrieval evaluation
+
+On the 40-question bilingual pilot set, raw BM25 Hit@5 was 47.5% and raw hybrid Hit@5 was 65.0%. With the project’s bilingual query expansion, BM25 reached 95.0% and hybrid reached 97.5%. These are results on a small, hand-authored development set, not held-out performance. See [evaluation notes](eval/README.md) and the per-question CSVs.
 
 Run the checks from the project root.
 
@@ -95,15 +112,20 @@ python test_engine.py
 python test_fixes.py
 python simulate_chat.py
 python test_scenarios.py
+python test_reported_cases.py
+python evaluate_retrieval.py
+python evaluate_retrieval.py --expanded
 ```
 
 `test_engine.py` checks targets, equipment, volume caps, diet tags, and search routing. `test_fixes.py` covers safety and chat regressions. `simulate_chat.py` prints sample conversations. `test_scenarios.py` covers split aliases, source retrieval, profile constraints, and plan balance.
+
+The evaluation commands require the downloaded multilingual model. They compare both retrievers on the same corpus.
 
 ## 🔮 Future Improvements
 
 - Expand the reviewed bodyweight exercise catalog, especially for shoulder work.
 - Add ingredient-level allergen information and clearer data provenance for composite dishes.
-- Add screenshots or a short recorded walkthrough of the app.
+- Expand the bilingual evaluation with held-out questions and human review.
 
 ## 📚 About the Challenge
 
@@ -118,6 +140,10 @@ CSV files in `data/` supply the planning data. `food.csv`, `food_extra.csv`, and
 The meal planner uses familiar combinations such as ful, eggs, cheese, and baladi bread for breakfast. Lunch and dinner pair a main dish with a staple and vegetables when the catalog permits. Portion sizes are adjusted against calorie, protein, fat, and fiber targets. The approach draws on the [WHO Eastern Mediterranean food habits paper](https://applications.emro.who.int/emhj/1006/10_6_2004_898_915.pdf), [urban Egyptian dietary pattern study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6964731/), and [OECD nutrition overview for Egypt](https://www.oecd.org/en/publications/policies-for-the-future-of-farming-and-food-in-egypt_cab0cefd-en/full-report/strengthening-food-security-and-nutrition-in-egypt_8c70f45d.html).
 
 Ingredient-level entries are attributed in the `source` column to [USDA FoodData Central](https://fdc.nal.usda.gov/api-guide/). Composite Egyptian dishes remain estimates because recipes and oil quantities vary.
+
+The [USDA SR Legacy download](https://fdc.nal.usda.gov/download-datasets/) supplies 40 explicitly mapped catalog references in `data/usda_reference.csv`. Ten common dishes use assumed ingredient weights recorded in `data/recipe_ingredients.csv`. These are project recipe estimates. Other rows with unrecorded sources are labeled accordingly. To reproduce the mapped values, download the April 2018 SR Legacy CSV archive and run `python tools/import_usda.py path/to/archive.zip`.
+
+For nutrition questions, the optional LangChain client can extract a structured intent and quantities. The application validates food names and units and calculates values in Python. Direct handlers and the local fallback work without Groq. A configured provider receives the question, and general generation can also receive the saved plan and retrieved context.
 
 Workout prescriptions scale sets, reps, and rest from the intensity guide. Weekly sets stay within the volume table when available exercises allow it. The rationale draws on the [2026 ACSM resistance training review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/) and [WHO activity guidance](https://www.ncbi.nlm.nih.gov/sites/books/NBK566046/).
 

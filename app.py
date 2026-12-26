@@ -160,6 +160,8 @@ with ask_tab:
             st.markdown(text)
             if sources:
                 st.caption("Sources: " + ", ".join(sources))
+        if getattr(engine, "retrieval_note", None):
+            st.caption(engine.retrieval_note)
         st.session_state.messages.append({"role": "user", "content": question})
         st.session_state.messages.append({"role": "assistant", "content": text, "sources": sources})
     if st.session_state.messages and st.button("Clear chat"):

@@ -927,6 +927,10 @@ class Engine:
         brief = self.plan_brief(profile, week, training) if profile else ""
         if not hits and not brief:
             return "I couldn't find that in the food, exercise, or Gym Book data.", []
+        return self.answer_from_hits(query, hits, profile, week, training)
+
+    def answer_from_hits(self, query, hits, profile=None, week=None, training=None):
+        brief = self.plan_brief(profile, week, training) if profile else ""
         context = "\n".join(f"[{source}] {text}" for source, text in hits)
         fallback = self._fallback(hits)
         if not os.getenv("GROQ_API_KEY"):

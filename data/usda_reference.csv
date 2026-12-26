@@ -1,0 +1,41 @@
+food_name,fdc_id,usda_description,catalog_serving,scaling_basis,source
+Boiled Eggs,173424,"Egg, whole, cooked, hard-boiled",100g,g,https://fdc.nal.usda.gov/food-details/173424/nutrients
+Spinach (cooked),168463,"Spinach, cooked, boiled, drained, without salt",100g,g,https://fdc.nal.usda.gov/food-details/168463/nutrients
+Tomato (fresh),170457,"Tomatoes, red, ripe, raw, year round average",100g,g,https://fdc.nal.usda.gov/food-details/170457/nutrients
+Cucumber (fresh),168409,"Cucumber, with peel, raw",100g,g,https://fdc.nal.usda.gov/food-details/168409/nutrients
+Banana,173944,"Bananas, raw",100g,g,https://fdc.nal.usda.gov/food-details/173944/nutrients
+Apple,171688,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",100g,g,https://fdc.nal.usda.gov/food-details/171688/nutrients
+Orange,169097,"Oranges, raw, all commercial varieties",100g,g,https://fdc.nal.usda.gov/food-details/169097/nutrients
+Cooked Lentils (plain),172421,"Lentils, mature seeds, cooked, boiled, without salt",100g,g,https://fdc.nal.usda.gov/food-details/172421/nutrients
+Cooked Fava Beans (plain),173753,"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt",100g,g,https://fdc.nal.usda.gov/food-details/173753/nutrients
+Cooked Chickpeas (plain),173757,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",100g,g,https://fdc.nal.usda.gov/food-details/173757/nutrients
+Brown Rice (cooked),169704,"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",100g,g,https://fdc.nal.usda.gov/food-details/169704/nutrients
+Plain Boiled Rice,168878,"Rice, white, long-grain, regular, enriched, cooked",150g,g,https://fdc.nal.usda.gov/food-details/168878/nutrients
+Plain White Pasta,169737,"Pasta, cooked, enriched, without added salt",100g,g,https://fdc.nal.usda.gov/food-details/169737/nutrients
+Couscous,169700,"Couscous, cooked",100g,g,https://fdc.nal.usda.gov/food-details/169700/nutrients
+Sweet Potatoes (Roasted),168483,"Sweet potato, cooked, baked in skin, flesh, without salt",200g,g,https://fdc.nal.usda.gov/food-details/168483/nutrients
+Potato (baked with skin),170434,"Potatoes, white, flesh and skin, baked",150g,g,https://fdc.nal.usda.gov/food-details/170434/nutrients
+Whole Wheat Bread,172688,"Bread, whole-wheat, commercially prepared",100g,g,https://fdc.nal.usda.gov/food-details/172688/nutrients
+White Bread,174924,"Bread, white, commercially prepared (includes soft bread crumbs)",100g,g,https://fdc.nal.usda.gov/food-details/174924/nutrients
+Pita Bread,172816,"Bread, pita, white, unenriched",100g,g,https://fdc.nal.usda.gov/food-details/172816/nutrients
+Olive Oil,171413,"Oil, olive, salad or cooking",15g,g,https://fdc.nal.usda.gov/food-details/171413/nutrients
+White Sugar,169655,"Sugars, granulated",10g,g,https://fdc.nal.usda.gov/food-details/169655/nutrients
+Flour (White),168894,"Wheat flour, white, all-purpose, enriched, bleached",100g,g,https://fdc.nal.usda.gov/food-details/168894/nutrients
+Semolina (Solet),168933,"Semolina, unenriched",100g,g,https://fdc.nal.usda.gov/food-details/168933/nutrients
+Greek Yogurt,170903,"Yogurt, Greek, plain, lowfat",100g,g,https://fdc.nal.usda.gov/food-details/170903/nutrients
+Plain Low-fat Yogurt,170886,"Yogurt, plain, low fat",170g,g,https://fdc.nal.usda.gov/food-details/170886/nutrients
+Roasted Peanuts (unsalted),173806,"Peanuts, all types, dry-roasted, without salt",30g,g,https://fdc.nal.usda.gov/food-details/173806/nutrients
+Sunflower Seeds,170563,"Seeds, sunflower seed kernels, dry roasted, without salt",40g,g,https://fdc.nal.usda.gov/food-details/170563/nutrients
+Popcorn,167959,"Snacks, popcorn, air-popped",30g,g,https://fdc.nal.usda.gov/food-details/167959/nutrients
+Dates,168191,"Dates, medjool",40g,g,https://fdc.nal.usda.gov/food-details/168191/nutrients
+Rolled Oats (dry),169705,Oats (Includes foods for USDA's Food Distribution Program),40g,g,https://fdc.nal.usda.gov/food-details/169705/nutrients
+Roasted Chicken Breast (skinless),171477,"Chicken, broilers or fryers, breast, meat only, cooked, roasted",100g,g,https://fdc.nal.usda.gov/food-details/171477/nutrients
+Canned Tuna in Water (drained),171986,"Fish, tuna, light, canned in water, without salt, drained solids",100g,g,https://fdc.nal.usda.gov/food-details/171986/nutrients
+Boiled Corn,169999,"Corn, sweet, yellow, cooked, boiled, drained, without salt",100g,g,https://fdc.nal.usda.gov/food-details/169999/nutrients
+Milk,171265,"Milk, whole, 3.25% milkfat, with added vitamin D",250ml,ml approximated as g,https://fdc.nal.usda.gov/food-details/171265/nutrients
+Orange Juice,169098,"Orange juice, raw (Includes foods for USDA's Food Distribution Program)",250ml,ml approximated as g,https://fdc.nal.usda.gov/food-details/169098/nutrients
+Coffee (Black),171881,"Beverages, coffee, brewed, breakfast blend",200ml,ml approximated as g,https://fdc.nal.usda.gov/food-details/171881/nutrients
+Green Tea,171917,"Beverages, tea, green, brewed, regular",250ml,ml approximated as g,https://fdc.nal.usda.gov/food-details/171917/nutrients
+Brown Lentils,172420,"Lentils, raw",100g,g,https://fdc.nal.usda.gov/food-details/172420/nutrients
+Chickpeas,173756,"Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",100g,g,https://fdc.nal.usda.gov/food-details/173756/nutrients
+White Beans,175202,"Beans, white, mature seeds, raw",100g,g,https://fdc.nal.usda.gov/food-details/175202/nutrients

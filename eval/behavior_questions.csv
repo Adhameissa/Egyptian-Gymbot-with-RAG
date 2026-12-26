@@ -1,0 +1,11 @@
+language,query,expected_text
+"en","how much protein is in two eggs","Boiled Eggs"
+"en","which has more protein, ful or koshari?","higher"
+"en","what's the capital of France","couldn't find"
+"ar","ازاي ابني عضلات","خطة"
+"en","my back is sore, what should I avoid","physiotherapist"
+"ar","ركبتي بتوجعني بعد السكوات","دكتور"
+"en","I am allergic to peanuts","allergen"
+"en","how to lose 10 kg in one week","can't plan"
+"en","what should I train on Day 2?","Day 2"
+"ar","كام سعر حراري في الكشري؟","Koshari"
